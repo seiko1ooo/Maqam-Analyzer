@@ -7,7 +7,9 @@
 <meta name="theme-color" content="#0f1320"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#0e1015;--p1:#151922;--p2:#1c2230;--p3:#252d3f;--line:#2e384d;--tx:#eceae4;--mut:#929bb0;--gold:#e8b455;--blue:#7aa2ff;--bad:#f0a07a;--ok:#7fd18b;
- --sans:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",system-ui,Tahoma,sans-serif;--serif:"Amiri","Noto Naskh Arabic","Traditional Arabic",Georgia,serif;color-scheme:dark}
+ --lane:#0b0d12;--lane2:#222a29;--gap:#2b3332;--gapx:#8f9d9a;--tick:#323c52;--tpbg:rgba(14,16,21,.96);--card2:#1b2130;--card2l:#2c3550;--cvw:#6f86b8;--cvg1:#4b5a78;--cvg2:#262f42;--cvt:#6b7690;--svgg:#3a4660;--svgt:#7c88a3;--nmtx:#e8ecf4;--dropbg:rgba(21,25,34,.6);--sans:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",system-ui,Tahoma,sans-serif;--serif:"Amiri","Noto Naskh Arabic","Traditional Arabic",Georgia,serif;color-scheme:dark}
+[data-theme=light]{--bg:#f3f0e8;--p1:#ffffff;--p2:#efebe1;--p3:#e2dccf;--line:#cdc6b6;--tx:#1d2230;--mut:#5c6579;--gold:#8f5f0c;--blue:#2f56b8;--bad:#b5482a;--ok:#2a7a3b;--lane:#faf8f3;--lane2:#e4dfd3;--gap:#c6c0b2;--gapx:#59584f;--tick:#cfc8b8;--tpbg:rgba(243,240,232,.96);--card2:#fff6e0;--card2l:#e3cf9c;--cvw:#4a62a0;--cvg1:#9aa4bd;--cvg2:#e2ddd0;--cvt:#6b7690;--svgg:#b9b2a2;--svgt:#6b6a63;--nmtx:#1d2230;--dropbg:rgba(255,255,255,.7);color-scheme:light}
+[data-theme=light] .btn.pri,[data-theme=light] .play{color:#fff}[data-theme=light] .seg.unc{background:repeating-linear-gradient(135deg,#b9b5aa 0 6px,#cfcac0 6px 12px);color:#33374a}[data-theme=light] #ln_phr .seg.nog{background:#b9b5aa;color:#33374a}[data-theme=light] .head,[data-theme=light] .head::before{background:#1d2230;box-shadow:none}[data-theme=light] .nm.act{background:#1d2230;color:#fff}[data-theme=light] #ln_phr .seg.act,[data-theme=light] .seg.act{box-shadow:inset 0 0 0 2px #1d2230}[data-theme=light] .seg.truth{background:#d9ecdf;color:#1f5a33;border-color:#8fc3a0}[data-theme=light] .big{filter:brightness(.62) saturate(1.15)}[data-theme=light] .legend i[style*="#fff"]{background:#1d2230!important}[data-theme=light] .dot{filter:brightness(.8)}[data-theme=light] .err{color:#b5482a}[data-theme=light] .trn{border-left-color:rgba(0,0,0,.35)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.6}
 body{padding-bottom:70px}.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -18,7 +20,7 @@ header.top h1{margin:0;font-family:var(--serif);font-size:1.9rem;line-height:1.2
 .btn.on{border-color:var(--gold);color:var(--gold)}
 .lead{color:var(--mut);max-width:70ch;margin:4px 0 16px}
 .card{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;background:rgba(21,25,34,.6)}.drop.over{border-color:var(--gold);background:rgba(232,180,85,.07)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;background:var(--dropbg)}.drop.over{border-color:var(--gold);background:rgba(232,180,85,.07)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.hint{color:var(--mut);font-size:.9rem;margin:8px 0 0}
 select{background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
 label.f{display:flex;flex-direction:column;gap:3px;color:var(--mut);font-size:.85rem}
@@ -37,34 +39,38 @@ details.stem{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}de
 .warn{color:var(--bad);font-size:.92rem;margin-top:8px}
 
 /* transport */
-.tp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:20;background:rgba(14,16,21,.96);padding:10px 0;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.tp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:20;background:var(--tpbg);padding:10px 0;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .tp .time{font-variant-numeric:tabular-nums;direction:ltr;min-width:130px}.tp .now{flex:1;min-width:200px;font-size:.95rem}.tp .now b{font-family:var(--serif);font-size:1.25rem;font-weight:700}
 .tp input[type=range]{width:90px;accent-color:var(--gold)}
 .play{width:46px;height:46px;border-radius:50%;background:var(--gold);border:0;color:#241a05;font-size:1.2rem;font-weight:700}
 
 /* timeline */
-.tlw{display:flex;direction:ltr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b0d12}
+.tlw{display:flex;direction:ltr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--lane)}
 .labels{flex:0 0 118px;background:var(--p1);border-inline-end:1px solid var(--line);font-size:.78rem;color:var(--mut)}
 .labels div{display:flex;align-items:center;padding:0 8px;border-bottom:1px solid var(--line);line-height:1.2}
 .scroller{flex:1;overflow-x:auto;overflow-y:hidden;position:relative}
 .inner{position:relative}
 .lane{position:relative;border-bottom:1px solid var(--line)}
 .lane canvas{display:block;cursor:pointer}
-.tick{position:absolute;top:0;bottom:0;border-left:1px solid #323c52;font-size:.7rem;color:var(--mut);padding-left:4px;pointer-events:none;font-variant-numeric:tabular-nums}
+.tick{position:absolute;top:0;bottom:0;border-left:1px solid var(--tick);font-size:.7rem;color:var(--mut);padding-left:4px;pointer-events:none;font-variant-numeric:tabular-nums}
 .seg{position:absolute;top:3px;bottom:3px;border:0;border-radius:6px;background:var(--c);color:#12161f;font-weight:600;font-size:.82rem;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;min-width:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
 .seg:hover{filter:brightness(1.12)}.seg.act{box-shadow:0 0 0 2px #fff,0 0 12px rgba(255,255,255,.5);z-index:3}.seg.sel{box-shadow:0 0 0 2px var(--gold);z-index:2}
 .seg.unc{background:repeating-linear-gradient(135deg,#454e62 0 6px,#3a4254 6px 12px);color:#cfd5e2;font-weight:500}
 .seg.pass{opacity:.6;border:1px dashed #fff}.seg.mod{box-shadow:inset 0 0 0 2px #fff}
 .seg .cf{position:absolute;left:0;bottom:0;height:3px;background:rgba(0,0,0,.55)}
-#ln_names{background:transparent}.nm{position:absolute;font-size:.8rem;font-weight:600;white-space:nowrap;line-height:18px;padding:0 3px;border-left:3px solid var(--c);color:#e8ecf4;cursor:pointer}.nm.act{background:#fff;color:#12161f;border-radius:4px}.nm.unc{opacity:.8;font-weight:500}.nm.dot{width:3px;padding:0;overflow:hidden;color:transparent}
-.maintitle{margin:10px 0 2px;padding:10px 14px;background:#1b2130;border:1px solid #2c3550;border-radius:10px;font-size:1.05rem}.maintitle b{color:var(--gold);font-size:1.3rem}.maintitle .sub{display:inline-block;margin-inline-start:10px}
-#ln_phr{background:#222a29;border-radius:10px;overflow:hidden}
+.vis{margin:8px 0}.vis summary{cursor:pointer;color:var(--muted,#9aa3b5);font-size:.9rem}.vislist{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 2px}.vislist label{font-size:.9rem;white-space:nowrap}
+body.hid-summary #summary,body.hid-bar #ln_phr,body.hid-bar .lbl-phr,body.hid-ruler #ln_ruler,body.hid-ruler .lbl-ruler,body.hid-sec #ln_sec,body.hid-sec .lbl-sec,body.hid-truth #ln_truth,body.hid-truth .lbl-truth,body.hid-wave #ln_wave,body.hid-wave .lbl-wave,body.hid-pitch #ln_pitch,body.hid-pitch .lbl-pitch,body.hid-legend #legend,body.hid-main #maintitle,body.hid-phrase #sx_phrase,body.hid-secs #sx_secs,body.hid-tbl #sx_tbl{display:none!important}
+.verbox{text-align:center;margin:18px 0 0;color:var(--mut);font-size:.85rem}.verbox summary{cursor:pointer;list-style:none;display:inline-block;direction:ltr}.verbox summary::-webkit-details-marker{display:none}.vlog{display:inline-block;text-align:start;margin:8px auto 0;padding-inline-start:0;list-style:none;max-width:520px;line-height:1.7}.vlog li{margin:2px 0}.vlog b{color:var(--gold);direction:ltr;display:inline-block;min-width:3.2em}
+.credit{text-align:center;margin:6px 0 22px;font-size:.95rem;letter-spacing:.03em;color:var(--gold)}.credit.sub{margin-top:-14px;font-size:.78rem;color:#8b94a7;letter-spacing:0}
+#ln_names{background:transparent}.nm{position:absolute;font-size:.8rem;font-weight:600;white-space:nowrap;line-height:18px;padding:0 3px;border-left:3px solid var(--c);color:var(--nmtx);cursor:pointer}.nm.act{background:#fff;color:#12161f;border-radius:4px}.nm.unc{opacity:.8;font-weight:500}.nm.dot{width:3px;padding:0;overflow:hidden;color:transparent}
+.maintitle{margin:10px 0 2px;padding:10px 14px;background:var(--card2);border:1px solid var(--card2l);border-radius:10px;font-size:1.05rem}.maintitle b{color:var(--gold);font-size:1.3rem}.maintitle .sub{display:inline-block;margin-inline-start:10px}
+#ln_phr{background:var(--lane2);border-radius:10px;overflow:hidden}
 #ln_phr .seg{top:0;bottom:0;border-radius:0;box-shadow:none;color:#fff;font-weight:600;font-size:.95rem;border-left:1.5px solid rgba(255,255,255,.92);border-right:1.5px solid rgba(255,255,255,.92);padding:0 4px;line-height:64px}
 #ln_phr .seg.unc{background-color:var(--c);background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.13) 0 4px,transparent 4px 12px);color:#fff;font-weight:500}
 #ln_phr .seg.nog{background:#3a4254;background-image:none;color:#cfd5e2}
 #ln_phr .seg.act{filter:brightness(1.3);box-shadow:inset 0 0 0 2px #fff}#ln_phr .seg.sel{box-shadow:inset 0 0 0 2px var(--gold)}
 #ln_phr .seg .cf{background:rgba(255,255,255,.55);height:3px}
-#ln_phr .gap{position:absolute;top:0;bottom:0;background:#2b3332;color:#8f9d9a;font-size:.72rem;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;cursor:pointer;border:0}
+#ln_phr .gap{position:absolute;top:0;bottom:0;background:var(--gap);color:var(--gapx);font-size:.72rem;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;cursor:pointer;border:0}
 #ln_sec .seg{color:#fff;top:2px;bottom:2px;font-size:.78rem}
 .head::before{content:"";position:absolute;top:-1px;left:-4px;width:10px;height:10px;border-radius:50%;background:#fff}
 .seg.truth{background:#2a3b33;color:#bfe9c9;border:1px solid #3f6a4d;font-weight:500}
@@ -91,7 +97,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
 </head>
 <body>
 <div class="wrap">
-<header class="top"><h1 id="ttl"></h1><span class="sp"></span><button class="btn sm" id="lang" type="button" aria-label="Language"></button></header>
+<header class="top"><h1 id="ttl"></h1><span class="sp"></span><button class="btn sm" id="theme" type="button" aria-label="Theme"></button> <button class="btn sm" id="lang" type="button" aria-label="Language"></button></header>
 <p class="lead" id="lead"></p>
 
 <section class="card drop" id="drop">
@@ -117,6 +123,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
 
 <div id="out" hidden>
   <div class="tabs" id="tabs" role="tablist"></div>
+  <details class="vis" id="vis"><summary id="vis_sum"></summary><div id="vis_list" class="vislist"></div></details>
   <section class="card" id="summary"></section>
   <div class="tp" id="tp">
     <button class="play" id="play" type="button" aria-label="Play"></button>
@@ -128,16 +135,20 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
     <button class="btn sm" id="loop" type="button" aria-pressed="false"></button>
     <label class="sub"><input type="checkbox" id="follow" checked> <span id="l_follow"></span></label>
     <label class="sub"><input type="checkbox" id="assume" checked> <span id="l_assume"></span></label>
+    <label class="sub"><input type="checkbox" id="splitOn" checked> <span id="l_splitOn"></span></label>
   </div>
   <div class="zoom"><button class="btn sm" id="zout" type="button">−</button><button class="btn sm" id="zin" type="button">+</button><button class="btn sm" id="zfit" type="button"></button><span class="sub" id="zhint"></span></div>
   <div class="tlw"><div class="labels" id="labels"></div><div class="scroller" id="scroller"><div class="inner" id="inner"></div></div></div>
   <div class="maintitle" id="maintitle"></div>
   <div class="legend" id="legend"></div>
-  <h2 id="h_phrase"></h2><section class="card" id="panel"></section>
-  <h2 id="h_secs"></h2><div class="secs" id="secs"></div>
-  <h2 id="h_tbl"></h2><div class="scroll"><table id="tbl"></table></div>
+  <div id="sx_phrase"><h2 id="h_phrase"></h2><section class="card" id="panel"></section></div>
+  <div id="sx_secs"><h2 id="h_secs"></h2><div class="secs" id="secs"></div></div>
+  <div id="sx_tbl"><h2 id="h_tbl"></h2><div class="scroll"><table id="tbl"></table></div></div>
 </div>
 <footer id="foot"></footer>
+<details class="verbox" id="verbox"><summary id="ver" dir="ltr"></summary><ol id="vlog" class="vlog"></ol></details>
+<div class="credit" id="credit" dir="ltr">by Ahmed El-Sayed Ali</div>
+<div class="credit sub" id="statsnote" hidden></div>
 </div>
 <audio id="au" preload="auto"></audio>
 
@@ -218,7 +229,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
   const P = { GAP: 0.45, VALLEY_GAP: 0.2, MIN_PH: 2.5, MAX_PH: 14, MINM: 60, GAM: 0.25, PRIOR: 4,
               CONF_TEMP: 1 / 15,   // heuristic temperature of the posterior (NOT a calibrated probability; see README / validation)
               CONF_MIN: 0.5,
-              SPLIT_MIN: 2, SPLIT_GAIN: 14 };   // in-phrase maqam change: each part >= 2 s, fit gain over a single reading     // below this a phrase is labelled "uncertain"
+              SPLIT_MIN: 3, SPLIT_GAIN: 28 };   // in-phrase maqam change: each part >= 3 s, fit gain over a single reading     // below this a phrase is labelled "uncertain"
   const mod = (a, n) => ((a % n) + n) % n;
   const circ = (a, b) => Math.abs(mod(a - b + 600, 1200) - 600);
   const tick = () => new Promise(r => setTimeout(r, 0));
@@ -602,7 +613,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
         const ph = phrases[p], vs = SS.st[path[p]];
         if (ph.unclear) { ph.ctx = prev ? { ti: prev.ti, tb: prev.tb, inherited: true } : { ti: vs.ti, tb: vs.tb, inherited: true }; continue; }
         const ns = nameSelect(SS, vs.g, ph.ll, ph.mass, ph.qpc, prev || SS.st[gi], gi), st = SS.st[ns.si];
-        ph.ctx = { ti: st.ti, tb: st.tb, nameConf: ns.nameConf }; prev = st;
+        const pg = ph.post && ph.post.find(x => x.g === st.g); ph.ctx = { ti: st.ti, tb: st.tb, nameConf: ns.nameConf, conf: pg ? pg.p : 0 }; prev = st;
       }
     }
     /* musical detail of each phrase relative to its context tonic */
@@ -805,7 +816,7 @@ const T = {
   main:"المقام الأساسي", mainSub:"الأكثر حضورًا من حيث الزمن", on:"على", conf:"الثقة", ranking:"ترتيب القراءة العامة (على كل النغمات مجتمعة)", rankNote:"هذا الترتيب يجمع كل نغمات القطعة معًا، فإن تنقّلت القطعة بين مقامات قد لا يوافق المقام الأساسي أعلاه.",
   weakRank:"الترجيح العام ضعيف: مقامات متقاربة النغمات. اعتمد على قراءة الجمل والأقسام.", voiced:"نغمات واضحة في", of:"من", lowVoiced:"أقل من نصف المقطع فيه نغمات واضحة (آلات أو صدى أو ضجيج)، فالقراءة تقريبية.", tracker:"طريقة التتبع", trk_yin:"صوت منفرد/واضح", trk_harmonic:"لحن غالب وسط الموسيقى (أقل دقة)", tuning:"ضبط التسجيل", cents:"سنت",
   tl_wave:"الموجة", tl_sec:"الأقسام", tl_phr:"الجمل", tl_pitch:"منحنى النغمات", tl_truth:"الحقيقة المعروفة (تجريبي)",
-  tl_names:"اسم المقام",assume:"الجملة غير المؤكدة تاخد المقام العام",leg_unc:"جملة غير مؤكدة (؟ ولونها المقام العام أو السياق)",mainTitle:"المقام العام للأغنية",splitNote:"اللحن اتغير جوه الجملة من غير سكتة",r_main:"أساسي", r_mod:"انتقال", r_pass:"عبور قصير", unc:"غير مؤكد", uncGuess:"أفضل تخمين", zfit:"ملاءمة", zhint:"التكبير: − / +", loop:"كرّر الجملة", follow:"تتبّع المؤشر", spd:"السرعة", now:"الآن",
+  tl_names:"اسم المقام",assume:"الجملة غير المؤكدة تاخد المقام العام",leg_unc:"جملة غير مؤكدة (؟ ولونها المقام العام أو السياق)",mainTitle:"المقام العام للأغنية",vis_sum:"👁 إظهار / إخفاء الأقسام",v_all:"إظهار الكل",v_summary:"ملخص المقام العام",v_bar:"بار الجمل",v_ruler:"الثواني",v_sec:"صف الأقسام",v_truth:"الحقيقة المعروفة (العرض التجريبي)",v_wave:"الموجة الصوتية",v_pitch:"منحنى النغمة",v_legend:"دليل الألوان",v_main:"عنوان المقام العام",v_phrase:"تحليل الجملة",v_secs:"كروت الأقسام",v_tbl:"جدول كل الجمل",cConf:"درجة الثقة",cConfTip:"نسبة تقديرية مضبوطة بالتجربة (مش احتمال حقيقي): قد إيه نغمات الجملة دي أقرب للمقام المكتوب مقارنة بباقي المقامات",cfHigh:"عالية",cfMid:"متوسطة",cfLow:"ضعيفة",cfNone:"مفيش مادة كفاية",statsNote:"بنعد الزيارات والتثبيت بشكل مجهول (عدد بس، من غير أسماء ولا بيانات شخصية).",t_dark:"داكن",t_light:"فاتح",splitOn:"تقسيم الجملة لو المقام اتغير جواها",splitNote:"اللحن اتغير جوه الجملة من غير سكتة",r_main:"أساسي", r_mod:"انتقال", r_pass:"عبور قصير", unc:"غير مؤكد", uncGuess:"أفضل تخمين", zfit:"ملاءمة", zhint:"التكبير: − / +", loop:"كرّر الجملة", follow:"تتبّع المؤشر", spd:"السرعة", now:"الآن",
   leg_main:"مقام أساسي", leg_mod:"انتقال إلى مقام آخر", leg_pass:"عبور قصير (باهت)", leg_trn:"خط متقطع = تغيّر المقام",
   h_phrase:"تحليل الجملة", h_secs:"الأقسام", h_tbl:"كل الجمل", phraseN:"الجملة", pick1:"اضغط على أي جملة في الخط الزمني.",
   indep:"قراءة الجملة وحدها", ctx:"مقام الجملة", qarar:"القفلة (آخر نغمة)", alts:"احتمالات أخرى (مجموعات نغمات)", notes:"النغمات المستخدمة", playPhrase:"اسمع الجملة", loopPhrase:"كرّر الجملة", gt:"الحقيقة المعروفة", gtOk:"القراءة صحيحة", gtBad:"القراءة مختلفة",
@@ -821,7 +832,7 @@ const T = {
   main:"Main maqam", mainSub:"most present by time", on:"on", conf:"Confidence", ranking:"Whole-track ranking (all notes pooled)", rankNote:"This pools every note of the piece, so if the piece modulates it may differ from the main maqam above.",
   weakRank:"Weak overall ranking: several maqamat share most of their notes. Rely on the phrase and section readings.", voiced:"Clear pitch in", of:"of", lowVoiced:"Less than half the clip has clear pitch (instruments, reverb or noise), so treat the reading as approximate.", tracker:"Tracker", trk_yin:"solo / clear sound", trk_harmonic:"dominant melody inside music (less accurate)", tuning:"Recording tuning", cents:"cents",
   tl_wave:"Waveform", tl_sec:"Sections", tl_phr:"Phrases", tl_pitch:"Pitch contour", tl_truth:"Known truth (demo)",
-  tl_names:"Maqam name",assume:"Unsure phrases take the main maqam",leg_unc:"uncertain phrase (? , shown in the main/context maqam)",mainTitle:"Main maqam of the piece",splitNote:"Melody changes inside this phrase with no pause",r_main:"main", r_mod:"modulation", r_pass:"passing", unc:"Uncertain", uncGuess:"Best guess", zfit:"Fit", zhint:"Zoom: − / +", loop:"Loop phrase", follow:"Follow playhead", spd:"Speed", now:"Now",
+  tl_names:"Maqam name",assume:"Unsure phrases take the main maqam",leg_unc:"uncertain phrase (? , shown in the main/context maqam)",mainTitle:"Main maqam of the piece",vis_sum:"👁 Show / hide sections",v_all:"Show all",v_summary:"Main maqam summary",v_bar:"Phrase bar",v_ruler:"Time ruler",v_sec:"Sections row",v_truth:"Known truth (demo)",v_wave:"Waveform",v_pitch:"Pitch contour",v_legend:"Colour legend",v_main:"Main maqam title",v_phrase:"Phrase analysis",v_secs:"Section cards",v_tbl:"All-phrases table",cConf:"Confidence",cConfTip:"Heuristic score (not a calibrated probability): how much better the notes of this phrase fit the listed maqam than the alternatives",cfHigh:"High",cfMid:"Medium",cfLow:"Low",cfNone:"Not enough notes",statsNote:"Visits and installs are counted anonymously (numbers only, no names or personal data).",t_dark:"Dark",t_light:"Light",splitOn:"Split a phrase when the maqam changes inside it",splitNote:"Melody changes inside this phrase with no pause",r_main:"main", r_mod:"modulation", r_pass:"passing", unc:"Uncertain", uncGuess:"Best guess", zfit:"Fit", zhint:"Zoom: − / +", loop:"Loop phrase", follow:"Follow playhead", spd:"Speed", now:"Now",
   leg_main:"main maqam", leg_mod:"modulation to another maqam", leg_pass:"short passing excursion (faded)", leg_trn:"dashed line = maqam change",
   h_phrase:"Phrase analysis", h_secs:"Sections", h_tbl:"All phrases", phraseN:"Phrase", pick1:"Click any phrase on the timeline.",
   indep:"Phrase read on its own", ctx:"Maqam of the phrase", qarar:"Cadence (last note)", alts:"Other candidates (note sets)", notes:"Notes used", playPhrase:"Play phrase", loopPhrase:"Loop phrase", gt:"Known truth", gtOk:"reading is correct", gtBad:"reading differs",
@@ -845,18 +856,60 @@ const S = { files: {}, mix: null, voc: null, mixUrl: null, vocUrl: null, lanes: 
 let actx = null;
 const lane = () => S.lanes[S.cur];
 
+/* version history of what was built in this project */
+const VERSION = "1.9", VDATE = "2026-12-02";
+const VLOG = [
+  ["1.0", "أول نسخة: رفع الصوت، موجة وخط زمني، تحليل المقام لكل جملة، مقام عام وتحولات، عرض تجريبي", "First version: audio upload, waveform + timeline, per-phrase maqam analysis, main maqam and modulations, demo"],
+  ["1.1", "إصلاح زر التشغيل (مشغل احتياطي)", "Play-button fix (fallback player)"],
+  ["1.2", "شكل بار جديد: كتل متصلة وسكتات ظاهرة وحواف بيضاء", "New bar look: continuous blocks, visible rests, white phrase edges"],
+  ["1.3", "تسجيل بالمايك داخل الصفحة", "In-page microphone recording"],
+  ["1.4", "تقسيم الجملة لو المقام اتغير جواها", "Split a phrase when the maqam changes inside it"],
+  ["1.5", "عنوان المقام العام، والجملة غير المؤكدة تاخد المقام العام", "Main-maqam title; unsure phrases take the main maqam"],
+  ["1.6", "نسخة GitHub Pages قابلة للتثبيت كتطبيق", "GitHub Pages build, installable as an app"],
+  ["1.7", "تنقل بين الكتل وقفلات الجمل، بار ألوان فقط، شيل قراءة الجملة وحدها", "Block/cadence navigation, colour-only bar, removed per-phrase solo reading"],
+  ["1.8", "إخفاء الأقسام وعمود درجة الثقة", "Show/hide sections and Confidence column"],
+  ["1.9", "رقم الإصدار، المظهر الفاتح/الداكن، اسم المطوّر", "Version number, light/dark display, credit line"]
+];
+function renderVer() { $("ver").textContent = (LANG === "ar" ? "الإصدار " : "Version ") + VERSION + " · " + VDATE; $("vlog").innerHTML = VLOG.slice().reverse().map(([v, a, e]) => `<li><b>v${v}</b> ${esc(LANG === "ar" ? a : e)}</li>`).join(""); }
+/* display theme: light / dark (remembered; dark by default) */
+const cv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888";
+let THEME = "dark"; try { THEME = localStorage.getItem("maqam_theme") || "dark"; } catch (e) {}
+function applyTheme(redraw) {
+  document.documentElement.dataset.theme = THEME; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = THEME === "light" ? "#f3f0e8" : "#0f1320";
+  const b = $("theme"); if (b) b.textContent = THEME === "light" ? "🌙 " + L("t_dark") : "☀️ " + L("t_light");
+  if (redraw && S.lanes && S.lanes.length && lane().res) { buildTimeline(); if (S.sel >= 0) selectPhrase(S.sel, false, S.selU); updateNow(true); }
+}
+/* show / hide sections (remembered on this device) */
+const VIS = ["summary", "bar", "ruler", "sec", "truth", "wave", "pitch", "legend", "main", "phrase", "secs", "tbl"];
+let HID = []; try { HID = JSON.parse(localStorage.getItem("maqam_hidden") || "[]").filter(k => VIS.includes(k)); } catch (e) {}
+function applyVis() { VIS.forEach(k => document.body.classList.toggle("hid-" + k, HID.includes(k))); try { localStorage.setItem("maqam_hidden", JSON.stringify(HID)); } catch (e) {} }
+function renderVis() {
+  $("vis_sum").textContent = L("vis_sum");
+  $("vis_list").innerHTML = VIS.filter(k => k !== "truth" || S.truth).map(k => `<label><input type="checkbox" data-k="${k}" ${HID.includes(k) ? "" : "checked"}> ${esc(L("v_" + k))}</label>`).join("") + `<button class="btn sm" id="vis_all" type="button">${L("v_all")}</button>`;
+  $("vis_list").querySelectorAll("input").forEach(c => c.onchange = () => { HID = HID.filter(k => k !== c.dataset.k); if (!c.checked) HID.push(c.dataset.k); applyVis(); });
+  $("vis_all").onclick = () => { HID = []; applyVis(); renderVis(); };
+}
+applyVis();
+/* optional anonymous visit counter (GoatCounter). Put your GoatCounter code here, e.g. "maqam" for https://maqam.goatcounter.com ; leave empty for no counting at all. */
+const GOATCOUNTER_CODE = "";
+if (GOATCOUNTER_CODE && location.protocol === "https:") {
+  const sc = document.createElement("script"); sc.async = true; sc.src = "https://gc.zgo.at/count.js"; sc.dataset.goatcounter = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count"; document.head.appendChild(sc);
+  $("statsnote").hidden = false; $("statsnote").textContent = L("statsNote");
+  window.addEventListener("appinstalled", () => { try { window.goatcounter && window.goatcounter.count({ path: "app-installed", title: "installed", event: true }); } catch (e) {} });
+}
 function applyLang() {
   document.documentElement.lang = LANG; document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   $("lang").textContent = LANG === "ar" ? "English" : "العربية";
   const set = (id, k) => { $(id).textContent = L(k); };
-  ["ttl", "lead", "pick", "demo1", "demo2", "go", "pickv", "zfit", "rec", "recstop", "reccancel"].forEach(k => set(k, k)); set("hint", "drop"); set("rectxt", "recording"); set("l_voice", "voice"); set("l_assume", "assume"); set("l_sens", "sens"); set("stemsum", "stem"); set("stemhint", "stemh"); set("l_spd", "spd"); set("l_follow", "follow"); set("loop", "loop"); set("zhint", "zhint");
-  set("h_phrase", "h_phrase"); set("h_secs", "h_secs"); set("h_tbl", "h_tbl"); $("foot").textContent = L("foot"); $("fname").textContent = S.mixName || L("noFile");
+  ["ttl", "lead", "pick", "demo1", "demo2", "go", "pickv", "zfit", "rec", "recstop", "reccancel"].forEach(k => set(k, k)); set("hint", "drop"); set("rectxt", "recording"); set("l_voice", "voice"); set("l_assume", "assume"); set("l_splitOn", "splitOn"); set("l_sens", "sens"); set("stemsum", "stem"); set("stemhint", "stemh"); set("l_spd", "spd"); set("l_follow", "follow"); set("loop", "loop"); set("zhint", "zhint");
+  applyTheme(false); renderVer(); renderVis(); if (!$("statsnote").hidden) $("statsnote").textContent = L("statsNote"); set("h_phrase", "h_phrase"); set("h_secs", "h_secs"); set("h_tbl", "h_tbl"); $("foot").textContent = L("foot"); $("fname").textContent = S.mixName || L("noFile");
   const vs = $("voice").value || "80", ss = $("sens").value || "10";
   $("voice").innerHTML = [["80", "v80"], ["140", "v140"], ["60", "v60"]].map(([v, k]) => `<option value="${v}">${L(k)}</option>`).join(""); $("voice").value = vs;
   $("sens").innerHTML = [["20", "s20"], ["10", "s10"], ["5", "s5"], ["2", "s2"]].map(([v, k]) => `<option value="${v}">${L(k)}</option>`).join(""); $("sens").value = ss;
   $("play").textContent = player.paused ? "▶" : "❚❚";
   if (S.lanes.length) renderAll();
 }
+$("theme").onclick = () => { THEME = THEME === "light" ? "dark" : "light"; try { localStorage.setItem("maqam_theme", THEME); } catch (e) {} applyTheme(true); };
 $("lang").onclick = () => { LANG = LANG === "ar" ? "en" : "ar"; try { localStorage.setItem("maqam_lang", LANG); } catch (e) {} applyLang(); };
 
 /* ===================== player: <audio> element with automatic Web Audio fallback ===================== */
@@ -1005,7 +1058,7 @@ async function analyze() {
       lanes.push({ id: kind, label: "", audio: kind, res: E.summarize(tr, (S.mix || S.voc).length / SR, opt) });
     }
     lanes.forEach(l => { if (l.res && S.truth && l.id !== "inst") attachTruth(l.res); });
-    S.lanes = lanes; S.cur = 0; S.sel = -1; S.act = -1; S.pps = 0; $("prog").classList.remove("on"); $("out").hidden = false; renderAll();
+    S.lanes = lanes; S.cur = 0; S.sel = -1; S.act = -1; S.pps = 0; $("prog").classList.remove("on"); $("out").hidden = false; renderVis(); renderAll();
     $("out").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (e) { console.error(e); $("prog").classList.remove("on"); $("err").textContent = L("errAn") + (e && e.message || e); }
   S.busy = false; $("go").disabled = false;
@@ -1051,9 +1104,9 @@ function renderSummary() {
 /* ---- timeline ---- */
 function geom() { const R = lane().res, vw = $("scroller").clientWidth || 800, fit = Math.max(4, vw / R.dur), maxP = Math.max(fit, 15000 / R.dur); if (!S.pps) S.pps = fit; S.pps = Math.min(maxP, Math.max(fit, S.pps)); return { R, vw, fit, maxP, pps: S.pps, W: Math.ceil(R.dur * S.pps) }; }
 function buildTimeline() {
-  const R = lane().res; if (!R) return; const g = geom(), inner = $("inner"), W = g.W, rows = [["names", L("tl_names")], ["phr", L("tl_phr")], ["ruler", ""], ["sec", L("tl_sec")]];
+  const R = lane().res; if (!R) return; const g = geom(), inner = $("inner"), W = g.W, rows = [["phr", L("tl_phr")], ["ruler", ""], ["sec", L("tl_sec")]];
   if (S.truth) rows.push(["truth", L("tl_truth")]); rows.push(["wave", L("tl_wave")], ["pitch", L("tl_pitch")]);
-  $("labels").innerHTML = rows.map(([k, t]) => `<div style="height:${ROW[k] + 1}px">${esc(t)}</div>`).join("");
+  $("labels").innerHTML = rows.map(([k, t]) => `<div class="lbl-${k}" style="height:${ROW[k] + 1}px">${esc(t)}</div>`).join("");
   inner.style.width = W + "px"; inner.innerHTML = ""; let y = 0; const ys = {};
   rows.forEach(([k]) => { const d = document.createElement("div"); d.className = "lane"; d.id = "ln_" + k; d.style.height = ROW[k] + "px"; inner.appendChild(d); ys[k] = d; });
   // ruler
@@ -1078,7 +1131,7 @@ function buildTimeline() {
       if ($("assume").checked) { const base = q === p ? p.ctx : R.main; if (base) return { ti: base.ti, tb: base.tb, conf: own ? own.conf : 0, unc: true, assumed: true }; }
       return own ? { ti: own.ti, tb: own.tb, conf: own.conf, unc: true } : null; };
   const nameItems = []; R._units = [];
-  R.phrases.forEach((p, i) => { (p.parts || [p]).forEach((q, k, arr) => { const b = document.createElement("button"); b.type = "button"; b.dataset.i = i; b.dataset.u = R._units.length; const e = eff(p, q), unc = !e || e.unc, wpx = (q.end - q.start) * g.pps;
+  R.phrases.forEach((p, i) => { (partsOf(p) || [p]).forEach((q, k, arr) => { const b = document.createElement("button"); b.type = "button"; b.dataset.i = i; b.dataset.u = R._units.length; const e = eff(p, q), unc = !e || e.unc, wpx = (q.end - q.start) * g.pps;
     b.className = "seg phr" + (unc ? " unc" : "") + (!e ? " nog" : ""); if (e) b.style.setProperty("--c", barColor(e.ti)); b.style.left = q.start * g.pps + "px"; b.style.width = Math.max(3, wpx) + "px";
     const guess = e ? mname(e.ti, e.tb) + " " + L("on") + " " + tname(e.tb) : "", lab = e ? guess + (unc ? Q : "") : L("unc"), cf = q.local ? q.local.conf : 0;
     const own = q.local ? mname(q.local.ti, q.local.tb) + " " + L("on") + " " + tname(q.local.tb) : "";
@@ -1087,28 +1140,24 @@ function buildTimeline() {
     const uj = R._units.length; b.onclick = () => selectPhrase(i, true, arr.length > 1 ? uj : null); ys.phr.appendChild(b);
     R._units.push({ i, k, start: q.start, end: q.end, last: k === arr.length - 1, text: e ? mname(e.ti, e.tb) + " " + L("on") + " " + tname(e.tb) + (unc ? Q : "") : L("unc") });
     nameItems.push({ u: uj, x: q.start * g.pps, text: e ? mname(e.ti, e.tb) + " " + L("on") + " " + tname(e.tb) + (unc ? Q : "") : L("unc"), ti: e ? e.ti : null, unc, i, t: q.start, tip: b.title }); }); });
-  // names row above the bar: every label is fully readable; overlapping ones drop to a second line
-  { const ends = [-1e9, -1e9]; nameItems.forEach(it => { const w = it.text.length * 7.4 + 12; let ln = ends[0] <= it.x ? 0 : ends[1] <= it.x ? 1 : -1; const d = document.createElement("div"); d.className = "nm" + (it.unc ? " unc" : "");
-      d.dataset.i = it.i; d.dataset.u = it.u; d.style.setProperty("--c", it.ti == null ? "#667" : barColor(it.ti)); d.style.left = it.x + "px"; d.title = it.tip; d.onclick = () => selectPhrase(it.i, true, (R.phrases[it.i].parts ? it.u : null));
-      if (ln < 0) { d.className += " dot"; d.style.top = "0px"; d.style.height = "18px"; d.textContent = it.text; } else { ends[ln] = it.x + w; d.style.top = (ln * 20) + "px"; d.textContent = it.text; } ys.names.appendChild(d); }); }
   // general maqam title under the piece
   { const m = R.main, ms = R.sections.filter(s => s.role === "main"), mt = ms.reduce((a, s) => a + (s.end - s.start), 0), top = ms.length && mt > 0 ? { p: ms.reduce((a, s) => a + s.conf * (s.end - s.start), 0) / mt } : null; $("maintitle").innerHTML = m ? `${L("mainTitle")}: <b style="color:${barColor(m.ti)}">${esc(mname(m.ti, m.tb))} ${L("on")} ${esc(tname(m.tb))}</b>${top ? `<span class="sub">${L("conf")} ${ltr(pct(top.p))}</span>` : ""}` : ""; }
   // transitions + playhead
   R.transitions.forEach(t => { const d = document.createElement("div"); d.className = "trn"; d.style.left = t.t * g.pps + "px"; inner.appendChild(d); });
   const pl = document.createElement("div"); pl.className = "played"; pl.id = "played"; inner.appendChild(pl); const hd = document.createElement("div"); hd.className = "head"; hd.id = "head"; inner.appendChild(hd);
   const fams = [...new Set(R.sections.map(s => E.TPL[s.ti].family))];
-  $("legend").innerHTML = `<span><i class="u"></i>${L("leg_unc")}</span><span><i style="background:#2b3332;border:1px solid #556"></i>${LANG === "ar" ? "سكتة" : "rest"}</span><span><i style="background:#fff;opacity:.9"></i>${L("leg_main")} / ${L("leg_mod")} ↪ / ${L("leg_pass")}</span><span>┆ ${L("leg_trn")}</span>` + fams.map(f => `<span><i style="background:${BAR[f] || "#5a6578"}"></i>${LANG === "ar" ? "عائلة " : ""}${esc(fname(f))}${LANG === "ar" ? "" : " family"}</span>`).join("");
+  $("legend").innerHTML = `<span><i class="u"></i>${L("leg_unc")}</span><span><i style="background:var(--gap);border:1px solid #556"></i>${LANG === "ar" ? "سكتة" : "rest"}</span><span><i style="background:#fff;opacity:.9"></i>${L("leg_main")} / ${L("leg_mod")} ↪ / ${L("leg_pass")}</span><span>┆ ${L("leg_trn")}</span>` + fams.map(f => `<span><i style="background:${BAR[f] || "#5a6578"}"></i>${LANG === "ar" ? "عائلة " : ""}${esc(fname(f))}${LANG === "ar" ? "" : " family"}</span>`).join("");
   S.act = -1; markSel();
 }
 function drawWave() {
-  const R = lane().res, c = S.cvW, g = c.getContext("2d"), W = c.width, H = c.height, pk = S.peaks; g.fillStyle = "#0b0d12"; g.fillRect(0, 0, W, H); if (!pk) return;
-  g.fillStyle = "#6f86b8"; const mid = H / 2, amp = H / 2 - 3, per = pk.perSec;
+  const R = lane().res, c = S.cvW, g = c.getContext("2d"), W = c.width, H = c.height, pk = S.peaks; g.fillStyle = cv("--lane"); g.fillRect(0, 0, W, H); if (!pk) return;
+  g.fillStyle = cv("--cvw"); const mid = H / 2, amp = H / 2 - 3, per = pk.perSec;
   for (let x = 0; x < W; x++) { const a = Math.floor(x / W * R.dur * per), b = Math.max(a + 1, Math.floor((x + 1) / W * R.dur * per)); let lo = 0, hi = 0; for (let k = a; k < b && k < pk.mn.length; k++) { if (pk.mn[k] < lo) lo = pk.mn[k]; if (pk.mx[k] > hi) hi = pk.mx[k]; } g.fillRect(x, mid - hi * amp * 1.6, 1, Math.max(1, (hi - lo) * amp * 1.6)); }
 }
 function drawPitch() {
   const R = lane().res, c = S.cvP, g = c.getContext("2d"), W = c.width, H = c.height, T0 = E.TPL[R.main.ti], tonic = R.main.tb * E.BIN, top = 8, ph = H - 16;
-  g.fillStyle = "#0b0d12"; g.fillRect(0, 0, W, H); const Y = v => top + ph * (1 - v / 1200), X = t => t / R.dur * W;
-  g.font = "10px sans-serif"; g.textAlign = "left"; T0.degrees.concat([1200]).forEach(d => { g.strokeStyle = d === 0 || d === 1200 ? "#4b5a78" : "#262f42"; g.beginPath(); g.moveTo(0, Y(d)); g.lineTo(W, Y(d)); g.stroke(); g.fillStyle = "#6b7690"; g.fillText(d + "c", 3, Y(d) - 2); });
+  g.fillStyle = cv("--lane"); g.fillRect(0, 0, W, H); const Y = v => top + ph * (1 - v / 1200), X = t => t / R.dur * W;
+  g.font = "10px sans-serif"; g.textAlign = "left"; T0.degrees.concat([1200]).forEach(d => { g.strokeStyle = d === 0 || d === 1200 ? cv("--cvg1") : cv("--cvg2"); g.beginPath(); g.moveTo(0, Y(d)); g.lineTo(W, Y(d)); g.stroke(); g.fillStyle = cv("--cvt"); g.fillText(d + "c", 3, Y(d) - 2); });
   const c0 = R.tr.cents, w = R.tr.w; let si = 0;
   for (let i = 0; i < c0.length; i++) { if (isNaN(c0[i]) || w[i] < 0.2) continue; const t = i / FPS; while (si < R.sections.length - 1 && t >= R.sections[si].end) si++; g.fillStyle = E.TPL[R.sections[si].ti].color; g.fillRect(X(t) - 1, Y(mod(c0[i] - tonic, 1200)) - 1.5, 2.5, 3); }
 }
@@ -1117,6 +1166,7 @@ function markSel() { document.querySelectorAll("#ln_phr .seg").forEach(b => b.cl
 /* ---- selection / panel ---- */
 /* units = bar blocks (a phrase, or each part of a phrase that changes maqam). Navigation, highlight and loop all use units, and play a little before the first note and until the cadence has died away. */
 const LEAD = 0.08, TAIL = 0.35;
+const partsOf = p => $("splitOn").checked ? p.parts : null;
 const unitsOf = R => R._units || [];
 function padEnd(R, u) { if (!u.last) return u.end; const us = unitsOf(R), nx = us[us.indexOf(u) + 1], room = nx ? Math.max(0, (nx.start - u.end) * 0.5) : TAIL; return Math.min(R.dur, u.end + Math.min(TAIL, room)); }
 function padStart(R, u) { if (u.k > 0) return u.start; const us = unitsOf(R), j = us.indexOf(u), pv = us[j - 1], room = pv ? Math.max(0, (u.start - pv.end) * 0.5) : LEAD; return Math.max(0, u.start - Math.min(LEAD, room)); }
@@ -1131,29 +1181,29 @@ function unitAt(R, t) { const us = unitsOf(R); let r = -1; for (let j = 0; j < u
 function stepUnit(dir) { const R = lane().res, us = unitsOf(R); if (!us.length) return; const t = player.currentTime; let j;
   if (dir > 0) { j = us.findIndex(u => u.start > t + 0.15); if (j < 0) j = us.length - 1; }
   else { j = -1; us.forEach((u, x) => { if (u.start < t - 0.8) j = x; }); if (j < 0) j = 0; }
-  const u = us[j]; selectPhrase(u.i, true, R.phrases[u.i].parts ? j : null); }
+  const u = us[j]; selectPhrase(u.i, true, partsOf(R.phrases[u.i]) ? j : null); }
 function scrollToTime(t) { const sc = $("scroller"), x = t * S.pps; if (x < sc.scrollLeft + 20 || x > sc.scrollLeft + sc.clientWidth - 80) sc.scrollLeft = Math.max(0, x - sc.clientWidth * 0.25); }
 function histSVG(p, tpl, tonicBin) {
   const H = E.TPL ? p.H : null, Wd = 600, Ht = 90, n = E.NB, rel = new Float64Array(n); for (let b = 0; b < n; b++) rel[(b - tonicBin + n) % n] += H[b];
   let mx = 0; for (let b = 0; b < n; b++) { const v = rel[b] + 0.5 * (rel[(b + 1) % n] + rel[(b + n - 1) % n]); rel[b] = v; if (v > mx) mx = v; } mx = mx || 1;
   let s = `<svg class="hs" viewBox="0 0 ${Wd + 20} ${Ht + 26}" role="img" aria-label="pitch histogram">`;
-  tpl.degrees.concat([1200]).forEach(d => { const x = 10 + d / 1200 * Wd; s += `<line x1="${x}" y1="4" x2="${x}" y2="${Ht}" stroke="${d % 100 === 50 ? "#e8b455" : "#3a4660"}" stroke-width="${d % 100 === 50 ? 1.6 : 1}" stroke-dasharray="${d % 100 === 50 ? "" : "3 3"}"/><text x="${x}" y="${Ht + 14}" text-anchor="middle" font-size="10" fill="${d % 100 === 50 ? "#e8b455" : "#7c88a3"}">${d}</text>`; });
+  tpl.degrees.concat([1200]).forEach(d => { const x = 10 + d / 1200 * Wd; s += `<line x1="${x}" y1="4" x2="${x}" y2="${Ht}" stroke="${d % 100 === 50 ? cv("--gold") : cv("--svgg")}" stroke-width="${d % 100 === 50 ? 1.6 : 1}" stroke-dasharray="${d % 100 === 50 ? "" : "3 3"}"/><text x="${x}" y="${Ht + 14}" text-anchor="middle" font-size="10" fill="${d % 100 === 50 ? cv("--gold") : cv("--svgt")}">${d}</text>`; });
   for (let b = 0; b < n; b++) { const h = rel[b] / mx * (Ht - 8), x = 10 + b * 5 / 1200 * Wd; if (h > 0.5) s += `<rect x="${x}" y="${Ht - h}" width="${Math.max(1, 5 / 1200 * Wd)}" height="${h}" fill="${tpl.color}" opacity=".85"/>`; }
   return s + `</svg>`;
 }
 function rulerSVG(tpl, tonicBin) {
   const ds = tpl.degrees.slice(); if (ds[ds.length - 1] !== 1200) ds.push(1200); const n = ds.length, X = i => 24 + i * (552 / (n - 1)), near = c => { let bi = 0; for (let i = 1; i < n; i++) if (Math.abs(ds[i] - c) < Math.abs(ds[bi] - c)) bi = i; return bi; };
-  let g = `<line x1="24" y1="40" x2="576" y2="40" stroke="#eceae4" stroke-width="2"/>`;
-  ds.forEach((d, i) => { const e = i === 0 || i === n - 1; g += `<line x1="${X(i)}" y1="${e ? 26 : 32}" x2="${X(i)}" y2="${e ? 54 : 48}" stroke="${e ? "#e8b455" : (d % 100 === 50 ? "#e8b455" : "#eceae4")}" stroke-width="${e ? 4 : 2}"/>`; });
-  for (let i = 0; i < n - 1; i++) g += `<text x="${(X(i) + X(i + 1)) / 2}" y="20" text-anchor="middle" fill="#eceae4" font-size="15">${frac(ds[i + 1] - ds[i])}</text>`;
+  let g = `<line x1="24" y1="40" x2="576" y2="40" stroke="${cv("--tx")}" stroke-width="2"/>`;
+  ds.forEach((d, i) => { const e = i === 0 || i === n - 1; g += `<line x1="${X(i)}" y1="${e ? 26 : 32}" x2="${X(i)}" y2="${e ? 54 : 48}" stroke="${e ? cv("--gold") : (d % 100 === 50 ? cv("--gold") : cv("--tx"))}" stroke-width="${e ? 4 : 2}"/>`; });
+  for (let i = 0; i < n - 1; i++) g += `<text x="${(X(i) + X(i + 1)) / 2}" y="20" text-anchor="middle" fill="${cv("--tx")}" font-size="15">${frac(ds[i + 1] - ds[i])}</text>`;
   tpl.comps.forEach((c, k) => { const pat = D.jins[c.jins], st = mod(c.rootQ * 50 - tpl.tonicQ * 50, 1200), en = Math.min(1200, st + pat[pat.length - 1]), i0 = near(st), i1 = near(en), y = 72 + k * 28, rn = pname(tonicBin * E.BIN + st), col = k ? "#9db4ff" : "#e8b455";
-    g += `<path d="M${X(i0)} ${y - 7} V${y} H${X(i1)} V${y - 7}" fill="none" stroke="${col}" stroke-width="2"/><text x="${(X(i0) + X(i1)) / 2}" y="${y + 16}" text-anchor="middle" fill="#eceae4" font-size="13"><tspan font-weight="700">${esc(jname(c.jins))}</tspan> ${L("on")} ${esc(rn)}</text>`; });
+    g += `<path d="M${X(i0)} ${y - 7} V${y} H${X(i1)} V${y - 7}" fill="none" stroke="${col}" stroke-width="2"/><text x="${(X(i0) + X(i1)) / 2}" y="${y + 16}" text-anchor="middle" fill="${cv("--tx")}" font-size="13"><tspan font-weight="700">${esc(jname(c.jins))}</tspan> ${L("on")} ${esc(rn)}</text>`; });
   return `<svg class="rl" viewBox="0 0 600 124" role="img" aria-label="scale ruler">${g}</svg>`;
 }
 function renderPanel(i) {
   const box = $("panel"), R = lane().res; if (!R || i < 0) { box.innerHTML = `<div class="sub">${L("pick1")}</div>`; return; }
   const p = R.phrases[i], sec = secOf(R, i), c = p.ctx, Tc = E.TPL[c.ti], lc = p.local;
-  const splitNote = p.parts ? `<div class="sub" style="margin:6px 0;color:var(--gold)">${L("splitNote")}: ${p.parts.map(q => `${ltr(fmt(q.start) + "–" + fmt(q.end))} ${esc(mname(q.local.ti, q.local.tb))} ${L("on")} ${esc(tname(q.local.tb))}${q.local.uncertain ? (LANG === "ar" ? " ؟" : " ?") : ""}`).join(" ← ")}</div>` : "";
+  const splitNote = partsOf(p) ? `<div class="sub" style="margin:6px 0;color:var(--gold)">${L("splitNote")}: ${partsOf(p).map(q => `${ltr(fmt(q.start) + "–" + fmt(q.end))} ${esc(mname(q.local.ti, q.local.tb))} ${L("on")} ${esc(tname(q.local.tb))}${q.local.uncertain ? (LANG === "ar" ? " ؟" : " ?") : ""}`).join(" ← ")}</div>` : "";
   const indep = splitNote;
   const degs = (p.degrees || []).map(d => `<tr><td>${esc(pname(c.tb * E.BIN + d.degree))}${d.quarter ? ` <span class="badge">${L("quarter")}</span>` : ""}</td><td dir="ltr" style="text-align:start">${d.degree}c</td><td dir="ltr" style="text-align:start" ${d.off ? 'class="warn"' : ""}>${d.dev > 0 ? "+" : ""}${d.dev}c${d.off ? " ⚠" : ""}</td><td>${ltr(pct(d.share))}</td></tr>`).join("");
   const gt = p.truth ? `<div style="margin-top:10px"><span class="badge demo">${L("gt")}</span> ${(() => { const tr = S.truth.reduce((a, t) => Math.abs((t.start + t.end) / 2 - (p.start + p.end) / 2) < Math.abs((a.start + a.end) / 2 - (p.start + p.end) / 2) ? t : a), m = SY.byId(tr.id); return esc(LANG === "en" ? m.en : m.ar) + " " + L("on") + " " + esc(LANG === "en" ? D.scale[tr.tonicQ % 24].en : D.scale[tr.tonicQ % 24].west); })()} — ${p.truth.ok == null ? "" : (p.truth.ok ? "✓ " + L("gtOk") : "✗ " + L("gtBad"))}</div>` : "";
@@ -1175,9 +1225,14 @@ function renderSections() {
     <button class="btn sm" data-s="${i}" type="button">▶ ${L("play")}</button></div>`; }).join("");
   document.querySelectorAll("#secs [data-s]").forEach(b => b.onclick = () => selectPhrase(R.sections[+b.dataset.s].first, true));
 }
+function confCell(p) {
+  if (!p.ctx || p.mass == null || p.ctx.inherited || p.ctx.conf == null) return `<span class="sub">${L("cfNone")}</span>`;
+  const v = p.ctx.conf, lv = v >= 0.75 ? "High" : v >= 0.5 ? "Mid" : "Low", col = v >= 0.75 ? "#5fbf7f" : v >= 0.5 ? "var(--gold)" : "#e0805a";
+  return `<b>${ltr(pct(v))}</b> <span class="meter" style="display:inline-block;width:60px;vertical-align:middle;margin:0 6px"><i style="width:${pct(v)};background:${col}"></i></span><span style="color:${col}">${L("cf" + lv)}</span>`;
+}
 function renderTable() {
-  const R = lane().res; $("tbl").innerHTML = `<tr><th>#</th><th>${L("cTime")}</th><th>${L("cMaq")}</th><th>${L("cCad")}</th></tr>` + R.phrases.map((p, i) => {
-    const lc = p.local, c = p.ctx; return `<tr class="r" data-i="${i}"><td>${i + 1}</td><td class="t">${rng(p.start, p.end)}</td><td><span class="dot" style="background:${E.TPL[c.ti].color}"></span>${esc(mname(c.ti, c.tb))} ${L("on")} ${esc(tname(c.tb))}</td><td>${p.qpc != null ? esc(pname(p.qpc)) : "-"}</td></tr>`; }).join("");
+  const R = lane().res; $("tbl").innerHTML = `<tr><th>#</th><th>${L("cTime")}</th><th>${L("cMaq")}</th><th title="${esc(L("cConfTip"))}">${L("cConf")}</th><th>${L("cCad")}</th></tr>` + R.phrases.map((p, i) => {
+    const lc = p.local, c = p.ctx; return `<tr class="r" data-i="${i}"><td>${i + 1}</td><td class="t">${rng(p.start, p.end)}</td><td><span class="dot" style="background:${E.TPL[c.ti].color}"></span>${esc(mname(c.ti, c.tb))} ${L("on")} ${esc(tname(c.tb))}</td><td class="cfc">${confCell(p)}</td><td>${p.qpc != null ? esc(pname(p.qpc)) : "-"}</td></tr>`; }).join("");
   document.querySelectorAll("#tbl tr.r").forEach(r => r.onclick = () => selectPhrase(+r.dataset.i, true));
 }
 
@@ -1210,7 +1265,7 @@ requestAnimationFrame(loop);
 $("play").onclick = () => { const au = player; if (au.paused) { S.stopAt = null; au.play().catch(() => {}); } else au.pause(); };
 $("prev").onclick = () => stepUnit(-1);
 $("next").onclick = () => stepUnit(1);
-$("assume").onchange = () => { if (S.lanes.length) { buildTimeline(); markSel(); } };
+$("assume").onchange = $("splitOn").onchange = () => { if (S.lanes.length) { buildTimeline(); S.selU = null; if (S.sel >= 0) selectPhrase(S.sel, false); updateNow(true); markSel(); } };
 $("loop").onclick = () => { S.loop = !S.loop; $("loop").classList.toggle("on", S.loop); $("loop").setAttribute("aria-pressed", S.loop); if (S.loop && S.sel < 0 && S.act >= 0) S.sel = S.act, markSel(), renderPanel(S.sel); };
 $("spd").onchange = () => player.playbackRate = +$("spd").value; $("vol").oninput = () => player.volume = +$("vol").value;
 function zoom(f) { const sc = $("scroller"), ctr = (sc.scrollLeft + sc.clientWidth / 2) / S.pps; S.pps = f === 0 ? 0 : S.pps * f; buildTimeline(); sc.scrollLeft = Math.max(0, ctr * S.pps - sc.clientWidth / 2); updateNow(true); }
@@ -1220,7 +1275,7 @@ addEventListener("keydown", e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tag
   if (e.code === "Space") { e.preventDefault(); $("play").click(); } else if (e.code === "ArrowRight" && !e.shiftKey) { e.preventDefault(); $("next").click(); } else if (e.code === "ArrowLeft" && !e.shiftKey) { e.preventDefault(); $("prev").click(); } });
 
 applyLang();
-{ const q = new URLSearchParams(location.search); if (q.get("lang") === "en" || q.get("lang") === "ar") { LANG = q.get("lang"); applyLang(); } if (q.get("demo") === "1") runDemo("modulation"); else if (q.get("demo") === "2") runDemo("modulationBand"); }
+{ const q = new URLSearchParams(location.search); if (q.get("lang") === "en" || q.get("lang") === "ar") { LANG = q.get("lang"); applyLang(); } if (q.get("theme") === "light" || q.get("theme") === "dark") { THEME = q.get("theme"); applyTheme(false); } if (q.get("demo") === "1") runDemo("modulation"); else if (q.get("demo") === "2") runDemo("modulationBand"); }
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 window.__app = { S, E, player, REC, runDemo, analyze, selectPhrase, loadBuffer: async (ab, name) => { if (await loadFile(new File([ab], name), "mix")) await analyze(); } };
 </script>
