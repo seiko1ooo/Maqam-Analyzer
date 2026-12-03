@@ -231,7 +231,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
   const P = { GAP: 0.45, VALLEY_GAP: 0.2, MIN_PH: 2.5, MAX_PH: 14, MINM: 60, GAM: 0.25, PRIOR: 4,
               CONF_TEMP: 1 / 15,   // heuristic temperature of the posterior (NOT a calibrated probability; see README / validation)
               CONF_MIN: 0.5,
-              SPLIT_MIN: 3, SPLIT_GAIN: 28, SM: 0, SMK: 2, COVER_MIN: 0.78, RUN_TONIC: 1, RUN_LAST: 2, RUN_SPLIT: 1, RUN_MIN: 12 };   // in-phrase maqam change: each part >= 3 s, fit gain over a single reading     // below this a phrase is labelled "uncertain"
+              SPLIT_MIN: 3, SPLIT_GAIN: 28, SM: 0, SMK: 2, COVER_MIN: 0.78, RUN_TONIC: 1, RUN_LAST: 2, RUN_SPLIT: 1, RUN_MIN: 12, W_CAD: 6, W_DW: 3, W_BOT: 3, W_PREV: 6 };   // in-phrase maqam change: each part >= 3 s, fit gain over a single reading     // below this a phrase is labelled "uncertain"
   const mod = (a, n) => ((a % n) + n) % n;
   const circ = (a, b) => Math.abs(mod(a - b + 600, 1200) - 600);
   const tick = () => new Promise(r => setTimeout(r, 0));
@@ -635,23 +635,33 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
           /* same note-set but the cadences move to another tonic (Nahawand on C → Lami on D, Kurd on D → Ajam on B♭): cut the stretch there. Each cadence votes for the tonic it lands on; phrases without a cadence on a tonic join the NEXT vote (their cadence comes later); every piece must last >= RUN_MIN s. */
           const segs = [];
           if (P.RUN_SPLIT && idx.length > 1) {
-            const votes = []; idx.forEach((p, k) => { const q = phrases[p].qpc; if (q == null) return; const m = SS.groups[g].filter(si => { const st = SS.st[si], T = TPL[st.ti]; return circ(q, st.tb * BIN) < 30 && (T.kind === "base" || canonTonic(T, st.tb)); }); if (m.length) votes.push({ k, tb: SS.st[m[0]].tb }); });
+            const votes = []; idx.forEach((p, k) => { const q = phrases[p].qpc; if (q == null) return; const m = SS.groups[g].filter(si => { const st = SS.st[si], T = TPL[st.ti]; return circ(q, st.tb * BIN) < 30; }); if (m.length) votes.push({ k, tb: SS.st[m[0]].tb }); });
             let cur = [], vi = 0;
             idx.forEach((p, k) => { cur.push(p); const v = votes.find(x => x.k === k); if (v) { const nx = votes[votes.indexOf(v) + 1]; if (nx && circ(nx.tb * BIN, v.tb * BIN) >= 30) { segs.push(cur); cur = []; } } });
             if (cur.length) segs.push(cur);
             for (let i = 0; i < segs.length;) { const dur = x => phrases[x[x.length - 1]].end - phrases[x[0]].start; if (segs.length > 1 && dur(segs[i]) < P.RUN_MIN) { if (i + 1 < segs.length) segs.splice(i, 2, segs[i].concat(segs[i + 1])); else segs.splice(i - 1, 2, segs[i - 1].concat(segs[i])); } else i++; }
           }
           if (!segs.length) segs.push(idx);
+          let prevPick = null;
           for (const sg of segs) if (sg.length > 1) {
-            const idx = sg, sc = [];
+            const idx = sg, sc = [], segInfo = {};
+            /* v1.13 tonic choice among states with an identical note set (e.g. Hijaz on D vs Farahfaza on A):
+               decided from the whole section, not from the canonical tonic of the name.  Evidence = how many
+               phrases close on the tonic (cadences), how long the voice dwells on it, how close it is to the
+               lowest note of the section, plus a hysteresis towards the tonic chosen for the previous section. */
             for (const si of SS.groups[g]) {
-              const st = SS.st[si], T = TPL[st.ti], plausible = T.kind === "base" || canonTonic(T, st.tb);
-              let v = 0; idx.forEach((p, k) => { const q = phrases[p].qpc; if (q != null && circ(q, st.tb * BIN) < 30 && plausible) v += 6 * (k === idx.length - 1 ? P.RUN_LAST : 1); });
-              if (si === gi) v += 2; if (canonTonic(T, st.tb)) v += 1; if (T.kind === "branch") v -= plausible ? 1 : 12;
+              const st = SS.st[si], T = TPL[st.ti];
+              let nq = 0, nm = 0; idx.forEach(p => { const q = phrases[p].qpc; if (q != null) { nq++; if (circ(q, st.tb * BIN) < 30) nm++; } });
+              const mass = (pc) => { let m = 0, t = 0; idx.forEach(p => { const h = phrases[p].H; for (let b = 0; b < NB; b++) { t += h[b]; if (circ(b * BIN, pc) < 30) m += h[b]; } }); return t ? m / t : 0; };
+              if (!segInfo.done) { segInfo.done = 1; const vals = []; idx.forEach(p => { for (let f = phrases[p].a; f <= phrases[p].b; f++) if (!isNaN(cents[f]) && w[f] > 0.3) vals.push(cents[f]); }); vals.sort((x, y) => x - y); segInfo.low = vals.length ? vals[Math.floor(0.08 * (vals.length - 1))] : 0; segInfo.maxD = 0; for (const s2 of SS.groups[g]) segInfo.maxD = Math.max(segInfo.maxD, mass(SS.st[s2].tb * BIN)); }
+              const dist = mod(st.tb * BIN - (segInfo.low - 60), 1200);
+              let v = P.W_CAD * (nq ? nm / nq : 0) + P.W_DW * (segInfo.maxD ? mass(st.tb * BIN) / segInfo.maxD : 0) + P.W_BOT * Math.exp(-dist / 250);
+              if (prevPick && circ(st.tb * BIN, prevPick.tb * BIN) < 30) v += P.W_PREV;
+              if (si === gi) v += 2; if (canonTonic(T, st.tb)) v += 1; if (T.kind === "branch") v -= 1;
               sc.push([si, v]);
             }
             let best = sc[0]; for (const x of sc) if (x[1] > best[1]) best = x;
-            let z = 0; sc.forEach(x => z += Math.exp((x[1] - best[1]) / 2)); const st = SS.st[best[0]];
+            let z = 0; sc.forEach(x => z += Math.exp((x[1] - best[1]) / 2)); const st = SS.st[best[0]]; prevPick = st;
             idx.forEach(p => { const pg = phrases[p].post && phrases[p].post.find(x => x.g === st.g); phrases[p].ctx = { ti: st.ti, tb: st.tb, nameConf: 1 / z, conf: pg ? pg.p : (phrases[p].ctx ? phrases[p].ctx.conf : 0) }; });
           }
           p0 = p1 + 1;
@@ -902,7 +912,7 @@ let actx = null;
 const lane = () => S.lanes[S.cur];
 
 /* version history of what was built in this project */
-const VERSION = "1.12", VDATE = "2026-12-03";
+const VERSION = "1.13", VDATE = "2026-12-03";
 const VLOG = [
   ["1.0", "أول نسخة: رفع الصوت، موجة وخط زمني، تحليل المقام لكل جملة، مقام عام وتحولات، عرض تجريبي", "First version: audio upload, waveform + timeline, per-phrase maqam analysis, main maqam and modulations, demo"],
   ["1.1", "إصلاح زر التشغيل (مشغل احتياطي)", "Play-button fix (fallback player)"],
@@ -916,7 +926,8 @@ const VLOG = [
   ["1.9", "رقم الإصدار، المظهر الفاتح/الداكن، اسم المطوّر", "Version number, light/dark display, credit line"],
   ["1.10", "ضبط على 812 ملف تحويلات: قرار المقام يُحسم من قفلات المقطع كله، وإصلاح راحة أرواح، وقطع عند تغيّر القرار لما النوتات واحدة", "Tuned on 812 modulation files: tonic resolved from the whole stretch's cadences, Rahat al-Arwah fix, cut at a tonic change when the note-set is the same"],
   ["1.11", "زر تسجيل كبير بنقطة حمراء، وأزرار الأمثلة أصغر تحت سطر الرفع. تنعيم الارتجاف والانزلاقات (لا يُقرأ كل شيء صبا عند الغناء)، وتحذير عند تشتت الدرجات. التسجيل بالميكروفون: منع قفل الشاشة التلقائي وحفظ الجزء المسجّل لو انقطع الميكروفون.", "Big record button with a red dot, smaller example buttons under the upload row. Vibrato/glide smoothing (singing no longer reads as Saba) and a warning when pitches are smeared. Microphone: stops the automatic screen timeout and keeps what was recorded if the microphone is cut off."],,
-  ["1.12", "زر «اسمع الخط اللي التقطه المحرك»: يعزف الخط اللحني المستخرج بنغمة بسيطة مع الأغنية أو لوحده، لتسمع هل التقط المطرب أم الآلات.", "New «Hear the line the engine tracked» button: plays the extracted melody line as a plain tone with the song or alone, so you can hear whether it followed the singer or the instruments."]
+  ["1.12", "زر «اسمع الخط اللي التقطه المحرك»: يعزف الخط اللحني المستخرج بنغمة بسيطة مع الأغنية أو لوحده، لتسمع هل التقط المطرب أم الآلات.", "New «Hear the line the engine tracked» button: plays the extracted melody line as a plain tone with the song or alone, so you can hear whether it followed the singer or the instruments."],
+  ["1.13", "تحديد الركوز لكل جزء من الأغنية بقى يعتمد على القفلات وطول البقاء على النغمة وقربها من أخفض نغمة، فالمقامات الفرعية (حجاز، سيكاه…) تتعرّف حتى لو الركوز مش المعتاد. بدون أي تغيير في دقة الاختبارات الأصلية.", "Tonic choice per section now uses cadences, how long the voice dwells on a note and its closeness to the lowest note, so branch maqamat (Hijaz, Sikah…) are recognised even on a non-standard tonic. No change in accuracy on the original tests."]
 ];
 function renderVer() { $("ver").textContent = (LANG === "ar" ? "الإصدار " : "Version ") + VERSION + " · " + VDATE; $("vlog").innerHTML = VLOG.slice().reverse().map(([v, a, e]) => `<li><b>v${v}</b> ${esc(LANG === "ar" ? a : e)}</li>`).join(""); }
 /* display theme: light / dark (remembered; dark by default) */
