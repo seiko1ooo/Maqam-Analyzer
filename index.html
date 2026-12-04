@@ -1234,7 +1234,7 @@ function buildTimeline() {
     b.title = `#${i + 1}${arr.length > 1 ? "." + (k + 1) : ""} ${fmt(q.start)}–${fmt(q.end)} · ${e ? guess : L("unc")}` + (q.local ? ` · ${L("conf")} ${pct(cf)}` : "");
     const shown = !e ? (wpx > 80 ? L("unc") : "") : wpx >= 150 ? lab : wpx >= 70 ? mname(e.ti, e.tb) + (unc ? Q : "") : "";
     const uj = R._units.length; b.onclick = () => selectPhrase(i, true, arr.length > 1 ? uj : null); ys.phr.appendChild(b);
-    R._units.push({ i, k, start: q.start, end: q.end, last: k === arr.length - 1, text: e ? full(e.ti, e.tb, e.tb) + (unc ? Q : "") : L("unc") });
+    R._units.push({ i, k, start: q.start, end: q.end, last: k === arr.length - 1, ti: e ? e.ti : null, tb: e ? e.tb : null, text: e ? full(e.ti, e.tb, e.tb) + (unc ? Q : "") : L("unc") });
     nameItems.push({ u: uj, x: q.start * g.pps, text: e ? full(e.ti, e.tb, e.tb) + (unc ? Q : "") : L("unc"), ti: e ? e.ti : null, unc, i, t: q.start, tip: b.title }); }); });
   // general maqam title under the piece
   { const m = R.main, ms = R.sections.filter(s => s.role === "main"), mt = ms.reduce((a, s) => a + (s.end - s.start), 0), top = ms.length && mt > 0 ? { p: ms.reduce((a, s) => a + s.conf * (s.end - s.start), 0) / mt } : null; $("maintitle").innerHTML = m ? `${L("mainTitle")}: <b style="color:${barColor(m.ti)}">${esc(mname(m.ti, m.tb))} ${L("on")} ${esc(tname(m.tb))}</b>${top ? `<span class="sub">${L("conf")} ${ltr(pct(top.p))}</span>` : ""}` : ""; }
@@ -1339,7 +1339,7 @@ function updateNow(force) {
   const ku = unitAt(R, t), k = ku >= 0 ? unitsOf(R)[ku].i : -1;
   if (ku !== S.actU || force) {
     S.actU = ku; S.act = k; document.querySelectorAll("#ln_names .nm").forEach(b => b.classList.toggle("act", +b.dataset.u === ku)); document.querySelectorAll("#ln_phr .seg").forEach(b => b.classList.toggle("act", +b.dataset.u === ku)); document.querySelectorAll("#tbl tr.r").forEach((r, j) => r.classList.toggle("act", j === k));
-    const sec = k >= 0 ? secOf(R, k) : R.sections.find(s => t >= s.start && t < s.end);
+    const un = ku >= 0 ? unitsOf(R)[ku] : null, sec = un && un.ti != null ? { ti: un.ti, tb: un.tb } : (k >= 0 ? secOf(R, k) : R.sections.find(s => t >= s.start && t < s.end));
     if (k >= 0) { const p = R.phrases[k]; $("now").innerHTML = `${L("now")}: <b>${esc(unitsOf(R)[ku] ? unitsOf(R)[ku].text : phraseLabel(p))}</b>${p.local && !p.local.uncertain ? " · " + ltr(pct(p.local.conf)) : ""}${sec ? ` <span class="sub">· ${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))} ${L("on")} ${esc(tname(sec.tb))}</span>` : ""}`; }
     else $("now").innerHTML = sec ? `<span class="sub">${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))} ${L("on")} ${esc(tname(sec.tb))}</span>` : "";
   }
