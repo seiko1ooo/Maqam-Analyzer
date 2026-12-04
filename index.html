@@ -915,6 +915,8 @@ const T = {
 let LANG = "ar"; try { const s = localStorage.getItem("maqam_lang"); LANG = s || ((navigator.language || "").startsWith("ar") ? "ar" : "en"); } catch (e) {}
 const L = k => T[LANG][k] != null ? T[LANG][k] : k;
 const mname = (ti, tb) => E.nameOf(E.TPL[ti], tb, LANG), tname = tb => E.tonicName(tb, LANG), pname = pc => { const p = E.pcInfo(pc); return LANG === "en" ? p.en : p.ar; };
+/* sections show only the base maqam of the family (Zanjaran -> Hijaz, Farahfaza -> Nahawand); phrases / "now" keep the specific name */
+const secT = ti => { const T = E.TPL[ti]; if (T.kind === "base") return ti; const b = E.TPL.find(x => x.kind === "base" && x.family === T.family); return b ? b.idx : ti; };
 const aliasTxt = (ti, tb) => { const a = E.aliasOf(E.TPL[ti], tb, LANG); return a ? " (" + a + ")" : ""; };
 const full = (ti, tb, bin) => mname(ti, tb) + " " + L("on") + " " + tname(bin === undefined ? tb : bin) + aliasTxt(ti, tb);
 const altTxt = (ti, tb) => { const a = E.sameNoteNames(ti, tb); return a.length ? `<div class="sub" style="margin-top:2px">${L("sameNotes")}: ${a.map(x => esc(full(x.ti, x.tb))).join(" · ")}</div>` : ""; };
@@ -1214,8 +1216,8 @@ function buildTimeline() {
     secs.forEach(s => { const m = SY.byId(s.id), b = document.createElement("div"); b.className = "seg truth"; b.style.left = s.start * g.pps + "px"; b.style.width = (s.end - s.start) * g.pps + "px"; b.style.top = "3px"; b.style.position = "absolute"; const tpl = E.TPL.find(t => t.degrees.join() === m.degrees.join()); b.textContent = (LANG === "en" ? m.en : m.ar) + " · " + (LANG === "en" ? D.scale[s.tonicQ % 24].en : D.scale[s.tonicQ % 24].west); ys.truth.appendChild(b); }); }
   // sections lane
   R.sections.forEach((s, i) => { const T0 = E.TPL[s.ti], b = document.createElement("button"); b.type = "button"; b.className = "seg " + (s.role === "passing" ? "pass " : s.role === "modulation" ? "mod " : "") + (s.uncertain ? "unc" : ""); b.style.setProperty("--c", barColor(s.ti));
-    b.style.left = s.start * g.pps + "px"; b.style.width = Math.max(2, (s.end - s.start) * g.pps - 1) + "px"; b.title = `${full(s.ti, s.tb)} · ${L("r_" + (s.role === "main" ? "main" : s.role === "modulation" ? "mod" : "pass"))} · ${pct(s.conf)}`;
-    b.textContent = (s.role === "modulation" ? "↪ " : "") + mname(s.ti, s.tb) + " · " + tname(s.tb) + aliasTxt(s.ti, s.tb); b.onclick = () => { selectPhrase(s.first, true); }; ys.sec.appendChild(b); });
+    b.style.left = s.start * g.pps + "px"; b.style.width = Math.max(2, (s.end - s.start) * g.pps - 1) + "px"; b.title = `${mname(secT(s.ti), s.tb)} ${L("on")} ${tname(s.tb)} · ${L("r_" + (s.role === "main" ? "main" : s.role === "modulation" ? "mod" : "pass"))} · ${pct(s.conf)}`;
+    b.textContent = (s.role === "modulation" ? "↪ " : "") + mname(secT(s.ti), s.tb) + " · " + tname(s.tb); b.onclick = () => { selectPhrase(s.first, true); }; ys.sec.appendChild(b); });
   // phrase bar: silences (dark gaps) + phrases with a white edge at their start and end
   { let prev = 0; const addGap = (a0, b0) => { if (b0 - a0 < 0.05) return; const d = document.createElement("button"); d.type = "button"; d.className = "gap"; d.style.left = a0 * g.pps + "px"; d.style.width = (b0 - a0) * g.pps + "px";
       d.title = (LANG === "ar" ? "سكتة " : "Rest ") + (b0 - a0).toFixed(1) + (LANG === "ar" ? " ث" : " s"); d.onclick = () => seek(a0, true); ys.phr.appendChild(d); };
@@ -1312,8 +1314,8 @@ function renderPanel(i) {
 }
 function renderSections() {
   const R = lane().res; $("secs").innerHTML = R.sections.map((s, i) => { const T0 = E.TPL[s.ti], k = s.role === "main" ? "main" : s.role === "modulation" ? "mod" : "pass";
-    return `<div class="sc" style="--c:${T0.color}"><div class="row"><h3 style="font-size:1.4rem">${esc(mname(s.ti, s.tb))}</h3><span class="badge ${k}">${L("r_" + k)}</span></div>
-    <div class="sub">${L("on")} ${esc(tname(s.tb))}${esc(aliasTxt(s.ti, s.tb))} · ${rng(s.start, s.end)} · ${s.nPh} ${L("nPh")}</div>${altTxt(s.ti, s.tb)}
+    return `<div class="sc" style="--c:${E.TPL[secT(s.ti)].color}"><div class="row"><h3 style="font-size:1.4rem">${esc(mname(secT(s.ti), s.tb))}</h3><span class="badge ${k}">${L("r_" + k)}</span></div>
+    <div class="sub">${L("on")} ${esc(tname(s.tb))} · ${rng(s.start, s.end)} · ${s.nPh} ${L("nPh")}</div>
     <div class="row" style="margin-top:6px"><div class="meter" style="flex:1"><i style="width:${pct(s.conf)}"></i></div><b>${ltr(pct(s.conf))}</b></div>
     <div class="sub" style="margin:6px 0">${L("intervals")}: <span dir="ltr">${T0.degrees.concat([1200]).slice(1).map((d, j, a) => frac(d - (j ? a[j - 1] : 0))).join(" · ")}</span></div>
     <button class="btn sm" data-s="${i}" type="button">▶ ${L("play")}</button></div>`; }).join("");
@@ -1338,8 +1340,8 @@ function updateNow(force) {
   if (ku !== S.actU || force) {
     S.actU = ku; S.act = k; document.querySelectorAll("#ln_names .nm").forEach(b => b.classList.toggle("act", +b.dataset.u === ku)); document.querySelectorAll("#ln_phr .seg").forEach(b => b.classList.toggle("act", +b.dataset.u === ku)); document.querySelectorAll("#tbl tr.r").forEach((r, j) => r.classList.toggle("act", j === k));
     const sec = k >= 0 ? secOf(R, k) : R.sections.find(s => t >= s.start && t < s.end);
-    if (k >= 0) { const p = R.phrases[k]; $("now").innerHTML = `${L("now")}: <b>${esc(unitsOf(R)[ku] ? unitsOf(R)[ku].text : phraseLabel(p))}</b>${p.local && !p.local.uncertain ? " · " + ltr(pct(p.local.conf)) : ""}${sec ? ` <span class="sub">· ${L("cSec")}: ${esc(mname(sec.ti, sec.tb))} ${L("on")} ${esc(tname(sec.tb))}${esc(aliasTxt(sec.ti, sec.tb))}</span>` : ""}`; }
-    else $("now").innerHTML = sec ? `<span class="sub">${L("cSec")}: ${esc(mname(sec.ti, sec.tb))} ${L("on")} ${esc(tname(sec.tb))}${esc(aliasTxt(sec.ti, sec.tb))}</span>` : "";
+    if (k >= 0) { const p = R.phrases[k]; $("now").innerHTML = `${L("now")}: <b>${esc(unitsOf(R)[ku] ? unitsOf(R)[ku].text : phraseLabel(p))}</b>${p.local && !p.local.uncertain ? " · " + ltr(pct(p.local.conf)) : ""}${sec ? ` <span class="sub">· ${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))} ${L("on")} ${esc(tname(sec.tb))}</span>` : ""}`; }
+    else $("now").innerHTML = sec ? `<span class="sub">${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))} ${L("on")} ${esc(tname(sec.tb))}</span>` : "";
   }
 }
 /* ===================== hear the line the engine tracked ===================== */
