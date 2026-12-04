@@ -40,10 +40,12 @@ details.stem{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}de
 .warn{color:var(--bad);font-size:.92rem;margin-top:8px}
 
 /* transport */
-.tp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:20;background:var(--tpbg);padding:10px 0;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.tp .time{font-variant-numeric:tabular-nums;direction:ltr;min-width:130px}.tp .now{flex:1;min-width:200px;font-size:.95rem}.tp .now b{font-family:var(--serif);font-size:1.25rem;font-weight:700}
+.tp{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-direction:column;gap:6px;background:var(--tpbg);padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.tp1{display:flex;align-items:center;gap:10px;direction:ltr}.tp2{display:flex;align-items:center;gap:14px;overflow-x:auto;white-space:nowrap;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
+#foot{padding-bottom:190px}
+.tp .time{font-variant-numeric:tabular-nums;direction:ltr;min-width:0;white-space:nowrap;font-size:.9rem}@media(max-width:560px){.tp .now{display:none}.tp1{justify-content:center}.play{width:64px;height:64px}}.tp .now{flex:1;min-width:0;font-size:.95rem;direction:rtl;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp .now b{font-family:var(--serif);font-size:1.25rem;font-weight:700}
 .tp input[type=range]{width:90px;accent-color:var(--gold)}
-.play{width:46px;height:46px;border-radius:50%;background:var(--gold);border:0;color:#241a05;font-size:1.2rem;font-weight:700}
+.play{width:68px;height:68px;flex:none;border-radius:50%;background:var(--gold);border:0;color:#241a05;font-size:1.8rem;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.4)}.tp .btn.sm{min-width:46px;min-height:46px;font-size:1.1rem}
 
 /* timeline */
 .tlw{display:flex;direction:ltr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--lane)}
@@ -78,7 +80,7 @@ body.hid-summary #summary,body.hid-bar #ln_phr,body.hid-bar .lbl-phr,body.hid-ru
 .trn{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(255,255,255,.4);pointer-events:none;z-index:1}
 .head{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7);pointer-events:none;z-index:10}
 .played{position:absolute;top:0;bottom:0;left:0;background:rgba(232,180,85,.08);pointer-events:none;z-index:0}
-.zoom{display:flex;gap:6px;align-items:center;margin:8px 0;direction:ltr;flex-wrap:wrap}
+.zoom .btn{min-width:52px;min-height:44px;font-size:1.2rem}.zoom{display:flex;gap:8px;align-items:center;margin:8px 0;direction:ltr;flex-wrap:wrap}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--mut);margin-top:8px}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .legend i.u{background:#a8701f repeating-linear-gradient(135deg,rgba(0,0,0,.25) 0 2px,transparent 2px 5px)}
 
@@ -127,17 +129,22 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
   <details class="vis" id="vis"><summary id="vis_sum"></summary><div id="vis_list" class="vislist"></div></details>
   <section class="card" id="summary"></section>
   <div class="tp" id="tp">
-    <button class="play" id="play" type="button" aria-label="Play"></button>
-    <button class="btn sm" id="prev" type="button">⏮</button><button class="btn sm" id="next" type="button">⏭</button>
-    <span class="time" id="time">00:00.0 / 00:00.0</span>
-    <span class="now" id="now"></span>
-    <label class="sub">🔊 <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
-    <label class="sub"><span id="l_spd"></span> <select id="spd"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
-    <button class="btn sm" id="loop" type="button" aria-pressed="false"></button>
-    <button class="btn sm" id="line" type="button"></button>
-    <label class="sub"><input type="checkbox" id="follow" checked> <span id="l_follow"></span></label>
-    <label class="sub"><input type="checkbox" id="assume" checked> <span id="l_assume"></span></label>
-    <label class="sub"><input type="checkbox" id="splitOn" checked> <span id="l_splitOn"></span></label>
+    <div class="tp1">
+      <button class="btn sm" id="prev" type="button">⏮</button>
+      <button class="play" id="play" type="button" aria-label="Play"></button>
+      <button class="btn sm" id="next" type="button">⏭</button>
+      <span class="time" id="time">00:00.0 / 00:00.0</span>
+      <span class="now" id="now"></span>
+    </div>
+    <div class="tp2">
+      <label class="sub">🔊 <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
+      <label class="sub"><span id="l_spd"></span> <select id="spd"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+      <button class="btn sm" id="loop" type="button" aria-pressed="false"></button>
+      <button class="btn sm" id="line" type="button"></button>
+      <label class="sub"><input type="checkbox" id="follow" checked> <span id="l_follow"></span></label>
+      <label class="sub"><input type="checkbox" id="assume" checked> <span id="l_assume"></span></label>
+      <label class="sub"><input type="checkbox" id="splitOn" checked> <span id="l_splitOn"></span></label>
+    </div>
   </div>
   <div class="zoom"><button class="btn sm" id="zout" type="button">−</button><button class="btn sm" id="zin" type="button">+</button><button class="btn sm" id="zfit" type="button"></button><span class="sub" id="zhint"></span></div>
   <div class="tlw"><div class="labels" id="labels"></div><div class="scroller" id="scroller"><div class="inner" id="inner"></div></div></div>
@@ -199,10 +206,14 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
     ["b_عراق","عراق","Iraq","سيكاه","branch",21,[0,150,350,500,650,850,1050],["سيكاه",21],["بيات",4],"يرتكز على سي نصف بيمول","Rests on the low half-flat B"],
     ["b_راحة","راحة أرواح","Rahat al-Arwah","سيكاه","branch",21,[0,150,350,450,750,850,1050],["سيكاه",21],["حجاز",4],"يشبه الهزام من طبقة أغلظ","Like Huzam, from a lower register"],
     ["b_حجازكار","حجاز كار","Hijaz Kar","حجاز","branch",0,[0,100,400,500,700,800,1100],["حجاز",0],["حجاز",14],"جنسا حجاز متتاليان","Two consecutive Hijaz jins"],
+    ["b_شدعربان","شد عربان","Shadd 'Araban","حجاز","branch",14,[0,100,400,500,700,800,1100],["حجاز",14],["حجاز",4],"حجاز كار على صول منخفضة","Hijaz Kar on low G"],
+    ["b_سوزدل","سوزدل","Suzidil","حجاز","branch",18,[0,100,400,500,700,800,1100],["حجاز",18],["حجاز",8],"حجاز كار على لا منخفضة","Hijaz Kar on low A"],
+    ["b_شهناز","شهناز","Shahnaz","حجاز","branch",4,[0,100,400,500,700,800,1100],["حجاز",4],["حجاز",18],"حجاز كار على ري","Hijaz Kar on D"],
     ["b_حجازكاركرد","حجاز كار كرد","Hijaz Kar Kurd","حجاز","branch",0,[0,100,300,500,700,800,1100],["كرد",0],["حجاز",14],"كرد ثم حجاز، شائع في الموشحات","Kurd then Hijaz, common in muwashshahat"],
     ["b_زنجران","زنجران","Zanjaran","حجاز","branch",0,[0,100,400,500,700,900,1000],["حجاز",0],["عجم",10],"حجاز في الجذع وعجم في الفرع","Hijaz trunk, Ajam branch"],
-    ["b_فرحفزا","فرح فزا","Farahfaza","نهاوند","branch",14,[0,200,300,500,700,800,1100],["نهاوند",14],["حجاز",4],"نهاوند على الصول مع فرع حجاز","Nahawand on G with a Hijaz branch"],
-    ["b_سلطاني","سلطاني يكاه","Sultani Yakah","نهاوند","branch",14,[0,200,300,500,700,900,1050],["نهاوند",14],["رست",4],"يبدأ نهاوند وينتهي برست","Begins Nahawand, ends Rast"],
+    ["b_فرحفزا","فرح فزا","Farahfaza","نهاوند","branch",14,[0,200,300,500,700,800,1000],["نهاوند",14],["كرد",4],"نهاوند على الصول مع جنس كرد (نفس نغمات نهاوند على صول)","Nahawand on G with a Kurd branch (same notes as Nahawand on G)"],
+    ["b_سلطاني","سلطاني يكاه","Sultani Yakah","نهاوند","branch",14,[0,200,300,500,700,800,1100],["نهاوند",14],["حجاز",4],"يبدأ نهاوند وينتهي برست","Begins Nahawand, ends Rast"],
+    ["b_عشاق","عشاق مصري","Ushaq Masri","نهاوند","branch",0,[0,200,300,500,700,850,1000],["نهاوند",0],["بيات",14],"نهاوند مع بيات على الخامسة","Nahawand with Bayati on the 5th"],
     ["b_لامي","لامي","Lami","كرد","branch",4,[0,100,300,500,600,800,1000],["كرد",4],["كرد",14],"جنسا كرد، مشهور في العراق والخليج","Two Kurd jins; famous in Iraq and the Gulf"],
     ["b_جهاركاه","جهاركاه","Jaharkah","عجم","branch",10,[0,200,400,500,700,900,1050],["عجم",10],["رست",0],"عجم على الفا","Ajam-like on F"],
     ["b_شوقأفزا","شوق أفزا","Shawq Afza","عجم","branch",0,[0,200,400,500,700,800,1100],["عجم",0],["حجاز",14],"فرح العجم مع شجن الحجاز","Ajam joy with Hijaz sorrow"],
@@ -257,10 +268,13 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
       t.color = D.famColor[t.family] || "#9aa";
     });
   })();
-  function nameOf(t, bin, lang) {
-    const al = t.aliases; if (al.length < 2) return al[0][lang];
-    const m = al.filter(a => circ(bin * BIN, a.tonicQ * 50) < 30);
-    return (m.length ? m : al).map(a => a[lang]).join(" / ");
+  /* names shown in parentheses only (do not change which maqam is detected): Kurd on C has the notes of the Hijaz Kar Kurd scale in the reference table */
+  const DISPLAY_ALIASES = [{ base: "Kurd", tonicQ: 0, ar: "حجاز كار كرد", en: "Hijaz Kar Kurd" }];
+  function nameOf(t, bin, lang) { return t.aliases[0][lang]; }
+  /* other names for the same notes at this tonic, e.g. Nahawand on G -> "Farahfaza"; shown in parentheses */
+  function aliasOf(t, bin, lang) {
+    const m = t.aliases.slice(1).concat(DISPLAY_ALIASES.filter(a => a.base === t.en)).filter(a => circ(bin * BIN, a.tonicQ * 50) < 30);
+    return m.length ? m.map(a => a[lang]).join(" / ") : "";
   }
   function pcInfo(pcC) {
     let q = Math.round(pcC / 50); const dev = pcC - q * 50; q = mod(q, 24);
@@ -442,6 +456,15 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
   const canonTonic = (T, tb) => T.aliases.some(a => circ(tb * BIN, a.tonicQ * 50) < 30);
   const sigOf = (ti, bin) => [...new Set(TPL[ti].degrees.map(d => mod(bin * BIN + d, 1200)))].sort((a, b) => a - b).join(",");
 
+  /* other maqam names that use exactly the same notes (e.g. Ajam on Bb = Kurd on D = Nahawand on F):
+     which of them a melody is "in" depends on where it rests, so the app shows them next to the chosen name */
+  const _same = new Map();
+  function sameNoteNames(ti, tb) {
+    const key = ti + ":" + tb; if (_same.has(key)) return _same.get(key);
+    const mine = sigOf(ti, tb), out = [];
+    for (const U of TPL) { if (U.idx === ti) continue; for (let b = 0; b < NB; b++) if ((U.kind === "base" || canonTonic(U, b)) && sigOf(U.idx, b) === mine) out.push({ ti: U.idx, tb: b }); }
+    _same.set(key, out); return out;
+  }
   function rankGlobal(H, qpc) {
     const tot = sum(H), Hn = H.map(v => v / tot), rows = [];
     const qb = new Float64Array(NB); if (qpc != null) for (let b = 0; b < NB; b++) qb[b] = 0.08 * Math.exp(-0.5 * (circ(b * BIN, qpc) / 25) ** 2);
@@ -737,7 +760,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
     return summarize(tr, x.length / SR, opt);
   }
 
-  const api = { cleanPitch, SR, HOP, BIN, NB, FPS, P, TPL, D, nameOf, pcInfo, tonicName, getTrack, summarize, analyze, maskTrack, wavePeaks, sigOf, mod, circ, findPhrases };
+  const api = { cleanPitch, SR, HOP, BIN, NB, FPS, P, TPL, D, nameOf, pcInfo, tonicName, getTrack, summarize, analyze, maskTrack, wavePeaks, sigOf, sameNoteNames, aliasOf, mod, circ, findPhrases };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.MaqamEngine = api;
 })(typeof self !== "undefined" ? self : this);
 </script>
@@ -899,6 +922,9 @@ const T = {
 let LANG = "ar"; try { const s = localStorage.getItem("maqam_lang"); LANG = s || ((navigator.language || "").startsWith("ar") ? "ar" : "en"); } catch (e) {}
 const L = k => T[LANG][k] != null ? T[LANG][k] : k;
 const mname = (ti, tb) => E.nameOf(E.TPL[ti], tb, LANG), tname = tb => E.tonicName(tb, LANG), pname = pc => { const p = E.pcInfo(pc); return LANG === "en" ? p.en : p.ar; };
+const aliasTxt = (ti, tb) => { const a = E.aliasOf(E.TPL[ti], tb, LANG); return a ? " (" + a + ")" : ""; };
+const full = (ti, tb, bin) => mname(ti, tb) + " " + L("on") + " " + tname(bin === undefined ? tb : bin) + aliasTxt(ti, tb);
+const altTxt = (ti, tb) => { const a = E.sameNoteNames(ti, tb); return a.length ? `<div class="sub" style="margin-top:2px">${L("sameNotes")}: ${a.map(x => esc(full(x.ti, x.tb))).join(" · ")}</div>` : ""; };
 const jname = j => LANG === "en" ? D.jinsEn[j] : j, fname = f => LANG === "en" ? D.famEn[f] : f;
 const pct = x => Math.round(x * 100) + "%";
 const fmt = s => { s = Math.max(0, s); const m = Math.floor(s / 60), r = s - m * 60; return String(m).padStart(2, "0") + ":" + r.toFixed(1).padStart(4, "0"); };
@@ -912,7 +938,7 @@ let actx = null;
 const lane = () => S.lanes[S.cur];
 
 /* version history of what was built in this project */
-const VERSION = "1.13", VDATE = "2026-12-03";
+const VERSION = "1.15", VDATE = "2026-12-04";
 const VLOG = [
   ["1.0", "أول نسخة: رفع الصوت، موجة وخط زمني، تحليل المقام لكل جملة، مقام عام وتحولات، عرض تجريبي", "First version: audio upload, waveform + timeline, per-phrase maqam analysis, main maqam and modulations, demo"],
   ["1.1", "إصلاح زر التشغيل (مشغل احتياطي)", "Play-button fix (fallback player)"],
@@ -927,7 +953,9 @@ const VLOG = [
   ["1.10", "ضبط على 812 ملف تحويلات: قرار المقام يُحسم من قفلات المقطع كله، وإصلاح راحة أرواح، وقطع عند تغيّر القرار لما النوتات واحدة", "Tuned on 812 modulation files: tonic resolved from the whole stretch's cadences, Rahat al-Arwah fix, cut at a tonic change when the note-set is the same"],
   ["1.11", "زر تسجيل كبير بنقطة حمراء، وأزرار الأمثلة أصغر تحت سطر الرفع. تنعيم الارتجاف والانزلاقات (لا يُقرأ كل شيء صبا عند الغناء)، وتحذير عند تشتت الدرجات. التسجيل بالميكروفون: منع قفل الشاشة التلقائي وحفظ الجزء المسجّل لو انقطع الميكروفون.", "Big record button with a red dot, smaller example buttons under the upload row. Vibrato/glide smoothing (singing no longer reads as Saba) and a warning when pitches are smeared. Microphone: stops the automatic screen timeout and keeps what was recorded if the microphone is cut off."],,
   ["1.12", "زر «اسمع الخط اللي التقطه المحرك»: يعزف الخط اللحني المستخرج بنغمة بسيطة مع الأغنية أو لوحده، لتسمع هل التقط المطرب أم الآلات.", "New «Hear the line the engine tracked» button: plays the extracted melody line as a plain tone with the song or alone, so you can hear whether it followed the singer or the instruments."],
-  ["1.13", "تحديد الركوز لكل جزء من الأغنية بقى يعتمد على القفلات وطول البقاء على النغمة وقربها من أخفض نغمة، فالمقامات الفرعية (حجاز، سيكاه…) تتعرّف حتى لو الركوز مش المعتاد. بدون أي تغيير في دقة الاختبارات الأصلية.", "Tonic choice per section now uses cadences, how long the voice dwells on a note and its closeness to the lowest note, so branch maqamat (Hijaz, Sikah…) are recognised even on a non-standard tonic. No change in accuracy on the original tests."]
+  ["1.13", "تحديد الركوز لكل جزء من الأغنية بقى يعتمد على القفلات وطول البقاء على النغمة وقربها من أخفض نغمة، فالمقامات الفرعية (حجاز، سيكاه…) تتعرّف حتى لو الركوز مش المعتاد. بدون أي تغيير في دقة الاختبارات الأصلية.", "Tonic choice per section now uses cadences, how long the voice dwells on a note and its closeness to the lowest note, so branch maqamat (Hijaz, Sikah…) are recognised even on a non-standard tonic. No change in accuracy on the original tests."],
+  ["1.14", "لما يكون للمقام نفس النغمات تحت اسم تاني (عجم على سي بيمول = كرد على ري = نهاوند على فا) بيظهر الاسم البديل تحت الاسم الأساسي في الملخص وبطاقات الأقسام وتفاصيل الجملة، لأن الاختيار بينهم بيعتمد على مكان القفلة.", "When a maqam has the same notes under another name (Ajam on Bb = Kurd on D = Nahawand on F) the alternative names now appear under the chosen one in the summary, section cards and phrase detail, since the choice between them depends on where the melody rests."],
+  ["1.15", "قاعدة تسمية جديدة: لو المقام نفس نغمات مقام تاني بس بقرار مختلف بيظهر الاسم الأصلي وبعده الاسم الشائع بين قوسين (نهاوند على صول (فرح فزا)، حجاز كار على صول (شد عربان) أو لا (سوزدل) أو ري (شهناز)، هزام على سي (راحة الأرواح)). واتضاف عشاق مصري، وسلطاني يكاه بقت نهاوند + حجاز.", "New naming rule: when a maqam has the same notes as another on a different tonic, the original name is shown followed by the common name in parentheses (Nahawand on G (Farahfaza), Hijaz Kar on G (Shadd Araban) / A (Suzidil) / D (Shahnaz), Huzam on B (Rahat al-Arwah)). Ushaq Masri was added and Sultani Yakah is now Nahawand + Hijaz."],
 ];
 function renderVer() { $("ver").textContent = (LANG === "ar" ? "الإصدار " : "Version ") + VERSION + " · " + VDATE; $("vlog").innerHTML = VLOG.slice().reverse().map(([v, a, e]) => `<li><b>v${v}</b> ${esc(LANG === "ar" ? a : e)}</li>`).join(""); }
 /* display theme: light / dark (remembered; dark by default) */
@@ -1162,10 +1190,10 @@ function renderSummary() {
   const R = lane().res, box = $("summary");
   if (!R) { box.innerHTML = `<div class="warn">${L("nothing")}</div>`; return; }
   const m = R.main, T0 = E.TPL[m.ti], tp = E.pcInfo(R.top.bin * E.BIN), mainSecs = R.sections.filter(s => s.role === "main"), mc = mainSecs.length ? mainSecs.reduce((a, s) => a + s.conf * (s.end - s.start), 0) / mainSecs.reduce((a, s) => a + (s.end - s.start), 0) : 0;
-  const rk = R.rank.slice(0, 4).map(r => `<div class="chip"><i style="background:${r.t.color}"></i><b>${esc(mname(r.ti, r.bin))}</b><span class="sub">${L("on")} ${esc(tname(r.bin))} · ${pct(r.p)}</span></div>`).join("");
+  const rk = R.rank.slice(0, 4).map(r => `<div class="chip"><i style="background:${r.t.color}"></i><b>${esc(mname(r.ti, r.bin))}</b><span class="sub">${L("on")} ${esc(tname(r.bin))}${esc(aliasTxt(r.ti, r.bin))} · ${pct(r.p)}</span></div>`).join("");
   const tuneDev = E.pcInfo(R.gOff * E.BIN).dev;
   box.innerHTML = `<div class="sum"><div><div class="sub">${L("main")} · ${L("mainSub")}</div><div class="big" style="color:${T0.color}">${esc(mname(m.ti, m.tb))}</div>
-    <div class="sub">${L("on")} ${esc(tname(m.tb))} · ${T0.kind === "branch" ? L("branch") + " · " + L("family") + " " + esc(fname(T0.family)) : L("base")}</div>
+    <div class="sub">${L("on")} ${esc(tname(m.tb))}${esc(aliasTxt(m.ti, m.tb))} · ${T0.kind === "branch" ? L("branch") + " · " + L("family") + " " + esc(fname(T0.family)) : L("base")}</div>${altTxt(m.ti, m.tb)}
     <div class="row" style="margin-top:8px"><span class="sub">${L("conf")}</span><div class="meter" style="width:160px"><i style="width:${pct(mc)}"></i></div><b>${ltr(pct(mc))}</b></div>
     ${R.sections.length > 1 ? `<div class="sub" style="margin-top:6px">${R.sections.length} ${LANG === "ar" ? "أقسام" : "sections"} · ${R.transitions.length} ${LANG === "ar" ? "تنقلات" : "transitions"}</div>` : ""}</div>
     <div><div class="sub">${L("ranking")}</div><div class="chips">${rk}</div><div class="sub" style="margin-top:6px">${L("rankNote")}</div>
@@ -1175,7 +1203,7 @@ function renderSummary() {
 }
 
 /* ---- timeline ---- */
-function geom() { const R = lane().res, vw = $("scroller").clientWidth || 800, fit = Math.max(4, vw / R.dur), maxP = Math.max(fit, 15000 / R.dur); if (!S.pps) S.pps = fit; S.pps = Math.min(maxP, Math.max(fit, S.pps)); return { R, vw, fit, maxP, pps: S.pps, W: Math.ceil(R.dur * S.pps) }; }
+function geom() { const R = lane().res, vw = $("scroller").clientWidth || 800, fit = Math.max(4, vw / R.dur), maxP = Math.max(fit, 30000 / R.dur); if (!S.pps) S.pps = fit; S.pps = Math.min(maxP, Math.max(fit, S.pps)); return { R, vw, fit, maxP, pps: S.pps, W: Math.ceil(R.dur * S.pps) }; }
 function buildTimeline() {
   const R = lane().res; if (!R) return; const g = geom(), inner = $("inner"), W = g.W, rows = [["phr", L("tl_phr")], ["ruler", ""], ["sec", L("tl_sec")]];
   if (S.truth) rows.push(["truth", L("tl_truth")]); rows.push(["wave", L("tl_wave")], ["pitch", L("tl_pitch")]);
@@ -1193,8 +1221,8 @@ function buildTimeline() {
     secs.forEach(s => { const m = SY.byId(s.id), b = document.createElement("div"); b.className = "seg truth"; b.style.left = s.start * g.pps + "px"; b.style.width = (s.end - s.start) * g.pps + "px"; b.style.top = "3px"; b.style.position = "absolute"; const tpl = E.TPL.find(t => t.degrees.join() === m.degrees.join()); b.textContent = (LANG === "en" ? m.en : m.ar) + " · " + (LANG === "en" ? D.scale[s.tonicQ % 24].en : D.scale[s.tonicQ % 24].west); ys.truth.appendChild(b); }); }
   // sections lane
   R.sections.forEach((s, i) => { const T0 = E.TPL[s.ti], b = document.createElement("button"); b.type = "button"; b.className = "seg " + (s.role === "passing" ? "pass " : s.role === "modulation" ? "mod " : "") + (s.uncertain ? "unc" : ""); b.style.setProperty("--c", barColor(s.ti));
-    b.style.left = s.start * g.pps + "px"; b.style.width = Math.max(2, (s.end - s.start) * g.pps - 1) + "px"; b.title = `${mname(s.ti, s.tb)} ${L("on")} ${tname(s.tb)} · ${L("r_" + (s.role === "main" ? "main" : s.role === "modulation" ? "mod" : "pass"))} · ${pct(s.conf)}`;
-    b.textContent = (s.role === "modulation" ? "↪ " : "") + mname(s.ti, s.tb) + " · " + tname(s.tb); b.onclick = () => { selectPhrase(s.first, true); }; ys.sec.appendChild(b); });
+    b.style.left = s.start * g.pps + "px"; b.style.width = Math.max(2, (s.end - s.start) * g.pps - 1) + "px"; b.title = `${full(s.ti, s.tb)} · ${L("r_" + (s.role === "main" ? "main" : s.role === "modulation" ? "mod" : "pass"))} · ${pct(s.conf)}`;
+    b.textContent = (s.role === "modulation" ? "↪ " : "") + mname(s.ti, s.tb) + " · " + tname(s.tb) + aliasTxt(s.ti, s.tb); b.onclick = () => { selectPhrase(s.first, true); }; ys.sec.appendChild(b); });
   // phrase bar: silences (dark gaps) + phrases with a white edge at their start and end
   { let prev = 0; const addGap = (a0, b0) => { if (b0 - a0 < 0.05) return; const d = document.createElement("button"); d.type = "button"; d.className = "gap"; d.style.left = a0 * g.pps + "px"; d.style.width = (b0 - a0) * g.pps + "px";
       d.title = (LANG === "ar" ? "سكتة " : "Rest ") + (b0 - a0).toFixed(1) + (LANG === "ar" ? " ث" : " s"); d.onclick = () => seek(a0, true); ys.phr.appendChild(d); };
@@ -1206,13 +1234,13 @@ function buildTimeline() {
   const nameItems = []; R._units = [];
   R.phrases.forEach((p, i) => { (partsOf(p) || [p]).forEach((q, k, arr) => { const b = document.createElement("button"); b.type = "button"; b.dataset.i = i; b.dataset.u = R._units.length; const e = eff(p, q), unc = !e || e.unc, wpx = (q.end - q.start) * g.pps;
     b.className = "seg phr" + (unc ? " unc" : "") + (!e ? " nog" : ""); if (e) b.style.setProperty("--c", barColor(e.ti)); b.style.left = q.start * g.pps + "px"; b.style.width = Math.max(3, wpx) + "px";
-    const guess = e ? mname(e.ti, e.tb) + " " + L("on") + " " + tname(e.tb) : "", lab = e ? guess + (unc ? Q : "") : L("unc"), cf = q.local ? q.local.conf : 0;
-    const own = q.local ? mname(q.local.ti, q.local.tb) + " " + L("on") + " " + tname(q.local.tb) : "";
+    const guess = e ? full(e.ti, e.tb, e.tb) : "", lab = e ? guess + (unc ? Q : "") : L("unc"), cf = q.local ? q.local.conf : 0;
+    const own = q.local ? full(q.local.ti, q.local.tb, q.local.tb) : "";
     b.title = `#${i + 1}${arr.length > 1 ? "." + (k + 1) : ""} ${fmt(q.start)}–${fmt(q.end)} · ${e ? guess : L("unc")}` + (q.local ? ` · ${L("conf")} ${pct(cf)}` : "");
     const shown = !e ? (wpx > 80 ? L("unc") : "") : wpx >= 150 ? lab : wpx >= 70 ? mname(e.ti, e.tb) + (unc ? Q : "") : "";
     const uj = R._units.length; b.onclick = () => selectPhrase(i, true, arr.length > 1 ? uj : null); ys.phr.appendChild(b);
-    R._units.push({ i, k, start: q.start, end: q.end, last: k === arr.length - 1, text: e ? mname(e.ti, e.tb) + " " + L("on") + " " + tname(e.tb) + (unc ? Q : "") : L("unc") });
-    nameItems.push({ u: uj, x: q.start * g.pps, text: e ? mname(e.ti, e.tb) + " " + L("on") + " " + tname(e.tb) + (unc ? Q : "") : L("unc"), ti: e ? e.ti : null, unc, i, t: q.start, tip: b.title }); }); });
+    R._units.push({ i, k, start: q.start, end: q.end, last: k === arr.length - 1, text: e ? full(e.ti, e.tb, e.tb) + (unc ? Q : "") : L("unc") });
+    nameItems.push({ u: uj, x: q.start * g.pps, text: e ? full(e.ti, e.tb, e.tb) + (unc ? Q : "") : L("unc"), ti: e ? e.ti : null, unc, i, t: q.start, tip: b.title }); }); });
   // general maqam title under the piece
   { const m = R.main, ms = R.sections.filter(s => s.role === "main"), mt = ms.reduce((a, s) => a + (s.end - s.start), 0), top = ms.length && mt > 0 ? { p: ms.reduce((a, s) => a + s.conf * (s.end - s.start), 0) / mt } : null; $("maintitle").innerHTML = m ? `${L("mainTitle")}: <b style="color:${barColor(m.ti)}">${esc(mname(m.ti, m.tb))} ${L("on")} ${esc(tname(m.tb))}</b>${top ? `<span class="sub">${L("conf")} ${ltr(pct(top.p))}</span>` : ""}` : ""; }
   // transitions + playhead
@@ -1276,13 +1304,13 @@ function rulerSVG(tpl, tonicBin) {
 function renderPanel(i) {
   const box = $("panel"), R = lane().res; if (!R || i < 0) { box.innerHTML = `<div class="sub">${L("pick1")}</div>`; return; }
   const p = R.phrases[i], sec = secOf(R, i), c = p.ctx, Tc = E.TPL[c.ti], lc = p.local;
-  const splitNote = partsOf(p) ? `<div class="sub" style="margin:6px 0;color:var(--gold)">${L("splitNote")}: ${partsOf(p).map(q => `${ltr(fmt(q.start) + "–" + fmt(q.end))} ${esc(mname(q.local.ti, q.local.tb))} ${L("on")} ${esc(tname(q.local.tb))}${q.local.uncertain ? (LANG === "ar" ? " ؟" : " ?") : ""}`).join(" ← ")}</div>` : "";
+  const splitNote = partsOf(p) ? `<div class="sub" style="margin:6px 0;color:var(--gold)">${L("splitNote")}: ${partsOf(p).map(q => `${ltr(fmt(q.start) + "–" + fmt(q.end))} ${esc(mname(q.local.ti, q.local.tb))} ${L("on")} ${esc(tname(q.local.tb))}${esc(aliasTxt(q.local.ti, q.local.tb))}${q.local.uncertain ? (LANG === "ar" ? " ؟" : " ?") : ""}`).join(" ← ")}</div>` : "";
   const indep = splitNote;
   const degs = (p.degrees || []).map(d => `<tr><td>${esc(pname(c.tb * E.BIN + d.degree))}${d.quarter ? ` <span class="badge">${L("quarter")}</span>` : ""}</td><td dir="ltr" style="text-align:start">${d.degree}c</td><td dir="ltr" style="text-align:start" ${d.off ? 'class="warn"' : ""}>${d.dev > 0 ? "+" : ""}${d.dev}c${d.off ? " ⚠" : ""}</td><td>${ltr(pct(d.share))}</td></tr>`).join("");
   const gt = p.truth ? `<div style="margin-top:10px"><span class="badge demo">${L("gt")}</span> ${(() => { const tr = S.truth.reduce((a, t) => Math.abs((t.start + t.end) / 2 - (p.start + p.end) / 2) < Math.abs((a.start + a.end) / 2 - (p.start + p.end) / 2) ? t : a), m = SY.byId(tr.id); return esc(LANG === "en" ? m.en : m.ar) + " " + L("on") + " " + esc(LANG === "en" ? D.scale[tr.tonicQ % 24].en : D.scale[tr.tonicQ % 24].west); })()} — ${p.truth.ok == null ? "" : (p.truth.ok ? "✓ " + L("gtOk") : "✗ " + L("gtBad"))}</div>` : "";
   box.innerHTML = `<div class="row"><h3>${L("phraseN")} ${i + 1} · ${rng(p.start, p.end)}</h3><button class="btn sm pri" id="pp" type="button">▶ ${L("playPhrase")}</button><button class="btn sm" id="pl" type="button">⟲ ${L("loopPhrase")}</button><button class="btn sm" id="pv" type="button">⏮</button><button class="btn sm" id="pn" type="button">⏭</button></div>
     ${indep || gt ? `<div style="margin-top:8px">${indep}${gt}</div>` : ""}
-    <div class="two" style="margin-top:10px"><div><div class="sub">${L("ctx")}</div><div class="big" style="font-size:2rem;color:${Tc.color}">${esc(mname(c.ti, c.tb))}</div><div class="sub">${L("on")} ${esc(tname(c.tb))} · ${sec ? L("r_" + (sec.role === "main" ? "main" : sec.role === "modulation" ? "mod" : "pass")) : ""}${c.inherited ? " · " + L("lowMass") : ""}</div>
+    <div class="two" style="margin-top:10px"><div><div class="sub">${L("ctx")}</div><div class="big" style="font-size:2rem;color:${Tc.color}">${esc(mname(c.ti, c.tb))}</div><div class="sub">${L("on")} ${esc(tname(c.tb))}${esc(aliasTxt(c.ti, c.tb))} · ${sec ? L("r_" + (sec.role === "main" ? "main" : sec.role === "modulation" ? "mod" : "pass")) : ""}${c.inherited ? " · " + L("lowMass") : ""}</div>${altTxt(c.ti, c.tb)}
     <dl class="kv"><dt>${L("qarar")}</dt><dd>${p.qpc != null ? esc(pname(p.qpc)) : "-"}</dd><dt>${L("mass")}</dt><dd>${ltr(Math.round(p.mass / FPS * 10) / 10 + " s")}</dd></dl></div></div>
     ${p.H && p.mass > 0 ? `<div class="two"><div><div class="sub" style="margin:8px 0 2px">${L("notes")} (${LANG === "ar" ? "سنت فوق القرار" : "cents above tonic"})</div>${histSVG(p, Tc, c.tb)}${rulerSVG(Tc, c.tb)}</div>
     <div><table><tr><th>${L("noteName")}</th><th>${L("cDeg")}</th><th>${L("cDev")}</th><th>${L("cShare")}</th></tr>${degs}</table></div></div>` : ""}`;
@@ -1292,7 +1320,7 @@ function renderPanel(i) {
 function renderSections() {
   const R = lane().res; $("secs").innerHTML = R.sections.map((s, i) => { const T0 = E.TPL[s.ti], k = s.role === "main" ? "main" : s.role === "modulation" ? "mod" : "pass";
     return `<div class="sc" style="--c:${T0.color}"><div class="row"><h3 style="font-size:1.4rem">${esc(mname(s.ti, s.tb))}</h3><span class="badge ${k}">${L("r_" + k)}</span></div>
-    <div class="sub">${L("on")} ${esc(tname(s.tb))} · ${rng(s.start, s.end)} · ${s.nPh} ${L("nPh")}</div>
+    <div class="sub">${L("on")} ${esc(tname(s.tb))}${esc(aliasTxt(s.ti, s.tb))} · ${rng(s.start, s.end)} · ${s.nPh} ${L("nPh")}</div>${altTxt(s.ti, s.tb)}
     <div class="row" style="margin-top:6px"><div class="meter" style="flex:1"><i style="width:${pct(s.conf)}"></i></div><b>${ltr(pct(s.conf))}</b></div>
     <div class="sub" style="margin:6px 0">${L("intervals")}: <span dir="ltr">${T0.degrees.concat([1200]).slice(1).map((d, j, a) => frac(d - (j ? a[j - 1] : 0))).join(" · ")}</span></div>
     <button class="btn sm" data-s="${i}" type="button">▶ ${L("play")}</button></div>`; }).join("");
@@ -1305,7 +1333,7 @@ function confCell(p) {
 }
 function renderTable() {
   const R = lane().res; $("tbl").innerHTML = `<tr><th>#</th><th>${L("cTime")}</th><th>${L("cMaq")}</th><th title="${esc(L("cConfTip"))}">${L("cConf")}</th><th>${L("cCad")}</th></tr>` + R.phrases.map((p, i) => {
-    const lc = p.local, c = p.ctx; return `<tr class="r" data-i="${i}"><td>${i + 1}</td><td class="t">${rng(p.start, p.end)}</td><td><span class="dot" style="background:${E.TPL[c.ti].color}"></span>${esc(mname(c.ti, c.tb))} ${L("on")} ${esc(tname(c.tb))}</td><td class="cfc">${confCell(p)}</td><td>${p.qpc != null ? esc(pname(p.qpc)) : "-"}</td></tr>`; }).join("");
+    const lc = p.local, c = p.ctx; return `<tr class="r" data-i="${i}"><td>${i + 1}</td><td class="t">${rng(p.start, p.end)}</td><td><span class="dot" style="background:${E.TPL[c.ti].color}"></span>${esc(full(c.ti, c.tb))}</td><td class="cfc">${confCell(p)}</td><td>${p.qpc != null ? esc(pname(p.qpc)) : "-"}</td></tr>`; }).join("");
   document.querySelectorAll("#tbl tr.r").forEach(r => r.onclick = () => selectPhrase(+r.dataset.i, true));
 }
 
@@ -1317,8 +1345,8 @@ function updateNow(force) {
   if (ku !== S.actU || force) {
     S.actU = ku; S.act = k; document.querySelectorAll("#ln_names .nm").forEach(b => b.classList.toggle("act", +b.dataset.u === ku)); document.querySelectorAll("#ln_phr .seg").forEach(b => b.classList.toggle("act", +b.dataset.u === ku)); document.querySelectorAll("#tbl tr.r").forEach((r, j) => r.classList.toggle("act", j === k));
     const sec = k >= 0 ? secOf(R, k) : R.sections.find(s => t >= s.start && t < s.end);
-    if (k >= 0) { const p = R.phrases[k]; $("now").innerHTML = `${L("now")}: <b>${esc(unitsOf(R)[ku] ? unitsOf(R)[ku].text : phraseLabel(p))}</b>${p.local && !p.local.uncertain ? " · " + ltr(pct(p.local.conf)) : ""}${sec ? ` <span class="sub">· ${L("cSec")}: ${esc(mname(sec.ti, sec.tb))} ${L("on")} ${esc(tname(sec.tb))}</span>` : ""}`; }
-    else $("now").innerHTML = sec ? `<span class="sub">${L("cSec")}: ${esc(mname(sec.ti, sec.tb))} ${L("on")} ${esc(tname(sec.tb))}</span>` : "";
+    if (k >= 0) { const p = R.phrases[k]; $("now").innerHTML = `${L("now")}: <b>${esc(unitsOf(R)[ku] ? unitsOf(R)[ku].text : phraseLabel(p))}</b>${p.local && !p.local.uncertain ? " · " + ltr(pct(p.local.conf)) : ""}${sec ? ` <span class="sub">· ${L("cSec")}: ${esc(mname(sec.ti, sec.tb))} ${L("on")} ${esc(tname(sec.tb))}${esc(aliasTxt(sec.ti, sec.tb))}</span>` : ""}`; }
+    else $("now").innerHTML = sec ? `<span class="sub">${L("cSec")}: ${esc(mname(sec.ti, sec.tb))} ${L("on")} ${esc(tname(sec.tb))}${esc(aliasTxt(sec.ti, sec.tb))}</span>` : "";
   }
 }
 /* ===================== hear the line the engine tracked ===================== */
@@ -1390,7 +1418,7 @@ $("assume").onchange = $("splitOn").onchange = () => { if (S.lanes.length) { bui
 $("loop").onclick = () => { S.loop = !S.loop; $("loop").classList.toggle("on", S.loop); $("loop").setAttribute("aria-pressed", S.loop); if (S.loop && S.sel < 0 && S.act >= 0) S.sel = S.act, markSel(), renderPanel(S.sel); };
 $("spd").onchange = () => player.playbackRate = +$("spd").value; $("vol").oninput = () => player.volume = +$("vol").value;
 function zoom(f) { const sc = $("scroller"), ctr = (sc.scrollLeft + sc.clientWidth / 2) / S.pps; S.pps = f === 0 ? 0 : S.pps * f; buildTimeline(); sc.scrollLeft = Math.max(0, ctr * S.pps - sc.clientWidth / 2); updateNow(true); }
-$("zin").onclick = () => zoom(1.5); $("zout").onclick = () => zoom(1 / 1.5); $("zfit").onclick = () => { zoom(0); $("scroller").scrollLeft = 0; };
+$("zin").onclick = () => zoom(2); $("zout").onclick = () => zoom(1 / 2); $("zfit").onclick = () => { zoom(0); $("scroller").scrollLeft = 0; };
 addEventListener("resize", () => { if (S.lanes.length && S.pps) { const g = geom(); } });
 addEventListener("keydown", e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== "range") return; if (!S.lanes.length) return;
   if (e.code === "Space") { e.preventDefault(); $("play").click(); } else if (e.code === "ArrowRight" && !e.shiftKey) { e.preventDefault(); $("next").click(); } else if (e.code === "ArrowLeft" && !e.shiftKey) { e.preventDefault(); $("prev").click(); } });
