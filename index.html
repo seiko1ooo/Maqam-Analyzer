@@ -1217,7 +1217,7 @@ function buildTimeline() {
   // sections lane
   R.sections.forEach((s, i) => { const T0 = E.TPL[s.ti], b = document.createElement("button"); b.type = "button"; b.className = "seg " + (s.role === "passing" ? "pass " : s.role === "modulation" ? "mod " : "") + (s.uncertain ? "unc" : ""); b.style.setProperty("--c", barColor(s.ti));
     b.style.left = s.start * g.pps + "px"; b.style.width = Math.max(2, (s.end - s.start) * g.pps - 1) + "px"; b.title = `${mname(secT(s.ti), s.tb)} ${L("on")} ${tname(s.tb)} · ${L("r_" + (s.role === "main" ? "main" : s.role === "modulation" ? "mod" : "pass"))} · ${pct(s.conf)}`;
-    b.textContent = (s.role === "modulation" ? "↪ " : "") + mname(secT(s.ti), s.tb) + " · " + tname(s.tb); b.onclick = () => { selectPhrase(s.first, true); }; ys.sec.appendChild(b); });
+    b.textContent = (s.role === "modulation" ? "↪ " : "") + mname(secT(s.ti), s.tb); b.onclick = () => { selectPhrase(s.first, true); }; ys.sec.appendChild(b); });
   // phrase bar: silences (dark gaps) + phrases with a white edge at their start and end
   { let prev = 0; const addGap = (a0, b0) => { if (b0 - a0 < 0.05) return; const d = document.createElement("button"); d.type = "button"; d.className = "gap"; d.style.left = a0 * g.pps + "px"; d.style.width = (b0 - a0) * g.pps + "px";
       d.title = (LANG === "ar" ? "سكتة " : "Rest ") + (b0 - a0).toFixed(1) + (LANG === "ar" ? " ث" : " s"); d.onclick = () => seek(a0, true); ys.phr.appendChild(d); };
@@ -1340,8 +1340,8 @@ function updateNow(force) {
   if (ku !== S.actU || force) {
     S.actU = ku; S.act = k; document.querySelectorAll("#ln_names .nm").forEach(b => b.classList.toggle("act", +b.dataset.u === ku)); document.querySelectorAll("#ln_phr .seg").forEach(b => b.classList.toggle("act", +b.dataset.u === ku)); document.querySelectorAll("#tbl tr.r").forEach((r, j) => r.classList.toggle("act", j === k));
     const un = ku >= 0 ? unitsOf(R)[ku] : null, sec = un && un.ti != null ? { ti: un.ti, tb: un.tb } : (k >= 0 ? secOf(R, k) : R.sections.find(s => t >= s.start && t < s.end));
-    if (k >= 0) { const p = R.phrases[k]; $("now").innerHTML = `${L("now")}: <b>${esc(unitsOf(R)[ku] ? unitsOf(R)[ku].text : phraseLabel(p))}</b>${p.local && !p.local.uncertain ? " · " + ltr(pct(p.local.conf)) : ""}${sec ? ` <span class="sub">· ${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))} ${L("on")} ${esc(tname(sec.tb))}</span>` : ""}`; }
-    else $("now").innerHTML = sec ? `<span class="sub">${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))} ${L("on")} ${esc(tname(sec.tb))}</span>` : "";
+    if (k >= 0) { const p = R.phrases[k]; $("now").innerHTML = `${L("now")}: <b>${esc(unitsOf(R)[ku] ? unitsOf(R)[ku].text : phraseLabel(p))}</b>${p.local && !p.local.uncertain ? " · " + ltr(pct(p.local.conf)) : ""}${sec ? ` <span class="sub">· ${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))}</span>` : ""}`; }
+    else $("now").innerHTML = sec ? `<span class="sub">${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))}</span>` : "";
   }
 }
 /* ===================== hear the line the engine tracked ===================== */
