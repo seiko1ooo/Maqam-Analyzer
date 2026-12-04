@@ -40,12 +40,10 @@ details.stem{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}de
 .warn{color:var(--bad);font-size:.92rem;margin-top:8px}
 
 /* transport */
-.tp{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-direction:column;gap:6px;background:var(--tpbg);padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
-.tp1{display:flex;align-items:center;gap:10px;direction:ltr}.tp2{display:flex;align-items:center;gap:14px;overflow-x:auto;white-space:nowrap;padding:2px 0 4px;-webkit-overflow-scrolling:touch}
-#foot{padding-bottom:190px}
-.tp .time{font-variant-numeric:tabular-nums;direction:ltr;min-width:0;white-space:nowrap;font-size:.9rem}@media(max-width:560px){.tp .now{display:none}.tp1{justify-content:center}.play{width:64px;height:64px}}.tp .now{flex:1;min-width:0;font-size:.95rem;direction:rtl;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp .now b{font-family:var(--serif);font-size:1.25rem;font-weight:700}
+.tp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;z-index:20;background:var(--tpbg);padding:10px 0;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.tp .time{font-variant-numeric:tabular-nums;direction:ltr;min-width:130px}.tp .now{flex:1;min-width:200px;font-size:.95rem}.tp .now b{font-family:var(--serif);font-size:1.25rem;font-weight:700}
 .tp input[type=range]{width:90px;accent-color:var(--gold)}
-.play{width:68px;height:68px;flex:none;border-radius:50%;background:var(--gold);border:0;color:#241a05;font-size:1.8rem;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.4)}.tp .btn.sm{min-width:46px;min-height:46px;font-size:1.1rem}
+.play{width:46px;height:46px;border-radius:50%;background:var(--gold);border:0;color:#241a05;font-size:1.2rem;font-weight:700}
 
 /* timeline */
 .tlw{display:flex;direction:ltr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--lane)}
@@ -80,7 +78,7 @@ body.hid-summary #summary,body.hid-bar #ln_phr,body.hid-bar .lbl-phr,body.hid-ru
 .trn{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(255,255,255,.4);pointer-events:none;z-index:1}
 .head{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.7);pointer-events:none;z-index:10}
 .played{position:absolute;top:0;bottom:0;left:0;background:rgba(232,180,85,.08);pointer-events:none;z-index:0}
-.zoom .btn{min-width:52px;min-height:44px;font-size:1.2rem}.zoom{display:flex;gap:8px;align-items:center;margin:8px 0;direction:ltr;flex-wrap:wrap}
+.zoom{display:flex;gap:6px;align-items:center;margin:8px 0;direction:ltr;flex-wrap:wrap}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--mut);margin-top:8px}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .legend i.u{background:#a8701f repeating-linear-gradient(135deg,rgba(0,0,0,.25) 0 2px,transparent 2px 5px)}
 
@@ -129,22 +127,17 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
   <details class="vis" id="vis"><summary id="vis_sum"></summary><div id="vis_list" class="vislist"></div></details>
   <section class="card" id="summary"></section>
   <div class="tp" id="tp">
-    <div class="tp1">
-      <button class="btn sm" id="prev" type="button">⏮</button>
-      <button class="play" id="play" type="button" aria-label="Play"></button>
-      <button class="btn sm" id="next" type="button">⏭</button>
-      <span class="time" id="time">00:00.0 / 00:00.0</span>
-      <span class="now" id="now"></span>
-    </div>
-    <div class="tp2">
-      <label class="sub">🔊 <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
-      <label class="sub"><span id="l_spd"></span> <select id="spd"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
-      <button class="btn sm" id="loop" type="button" aria-pressed="false"></button>
-      <button class="btn sm" id="line" type="button"></button>
-      <label class="sub"><input type="checkbox" id="follow" checked> <span id="l_follow"></span></label>
-      <label class="sub"><input type="checkbox" id="assume" checked> <span id="l_assume"></span></label>
-      <label class="sub"><input type="checkbox" id="splitOn" checked> <span id="l_splitOn"></span></label>
-    </div>
+    <button class="play" id="play" type="button" aria-label="Play"></button>
+    <button class="btn sm" id="prev" type="button">⏮</button><button class="btn sm" id="next" type="button">⏭</button>
+    <span class="time" id="time">00:00.0 / 00:00.0</span>
+    <span class="now" id="now"></span>
+    <label class="sub">🔊 <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
+    <label class="sub"><span id="l_spd"></span> <select id="spd"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+    <button class="btn sm" id="loop" type="button" aria-pressed="false"></button>
+    <button class="btn sm" id="line" type="button"></button>
+    <label class="sub"><input type="checkbox" id="follow" checked> <span id="l_follow"></span></label>
+    <label class="sub"><input type="checkbox" id="assume" checked> <span id="l_assume"></span></label>
+    <label class="sub"><input type="checkbox" id="splitOn" checked> <span id="l_splitOn"></span></label>
   </div>
   <div class="zoom"><button class="btn sm" id="zout" type="button">−</button><button class="btn sm" id="zin" type="button">+</button><button class="btn sm" id="zfit" type="button"></button><span class="sub" id="zhint"></span></div>
   <div class="tlw"><div class="labels" id="labels"></div><div class="scroller" id="scroller"><div class="inner" id="inner"></div></div></div>
@@ -1203,7 +1196,7 @@ function renderSummary() {
 }
 
 /* ---- timeline ---- */
-function geom() { const R = lane().res, vw = $("scroller").clientWidth || 800, fit = Math.max(4, vw / R.dur), maxP = Math.max(fit, 30000 / R.dur); if (!S.pps) S.pps = fit; S.pps = Math.min(maxP, Math.max(fit, S.pps)); return { R, vw, fit, maxP, pps: S.pps, W: Math.ceil(R.dur * S.pps) }; }
+function geom() { const R = lane().res, vw = $("scroller").clientWidth || 800, fit = Math.max(4, vw / R.dur), maxP = Math.max(fit, 15000 / R.dur); if (!S.pps) S.pps = fit; S.pps = Math.min(maxP, Math.max(fit, S.pps)); return { R, vw, fit, maxP, pps: S.pps, W: Math.ceil(R.dur * S.pps) }; }
 function buildTimeline() {
   const R = lane().res; if (!R) return; const g = geom(), inner = $("inner"), W = g.W, rows = [["phr", L("tl_phr")], ["ruler", ""], ["sec", L("tl_sec")]];
   if (S.truth) rows.push(["truth", L("tl_truth")]); rows.push(["wave", L("tl_wave")], ["pitch", L("tl_pitch")]);
@@ -1418,7 +1411,7 @@ $("assume").onchange = $("splitOn").onchange = () => { if (S.lanes.length) { bui
 $("loop").onclick = () => { S.loop = !S.loop; $("loop").classList.toggle("on", S.loop); $("loop").setAttribute("aria-pressed", S.loop); if (S.loop && S.sel < 0 && S.act >= 0) S.sel = S.act, markSel(), renderPanel(S.sel); };
 $("spd").onchange = () => player.playbackRate = +$("spd").value; $("vol").oninput = () => player.volume = +$("vol").value;
 function zoom(f) { const sc = $("scroller"), ctr = (sc.scrollLeft + sc.clientWidth / 2) / S.pps; S.pps = f === 0 ? 0 : S.pps * f; buildTimeline(); sc.scrollLeft = Math.max(0, ctr * S.pps - sc.clientWidth / 2); updateNow(true); }
-$("zin").onclick = () => zoom(2); $("zout").onclick = () => zoom(1 / 2); $("zfit").onclick = () => { zoom(0); $("scroller").scrollLeft = 0; };
+$("zin").onclick = () => zoom(1.5); $("zout").onclick = () => zoom(1 / 1.5); $("zfit").onclick = () => { zoom(0); $("scroller").scrollLeft = 0; };
 addEventListener("resize", () => { if (S.lanes.length && S.pps) { const g = geom(); } });
 addEventListener("keydown", e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== "range") return; if (!S.lanes.length) return;
   if (e.code === "Space") { e.preventDefault(); $("play").click(); } else if (e.code === "ArrowRight" && !e.shiftKey) { e.preventDefault(); $("next").click(); } else if (e.code === "ArrowLeft" && !e.shiftKey) { e.preventDefault(); $("prev").click(); } });
