@@ -731,7 +731,10 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
           const post = groupPosterior(SS, W.ll, W.m), ref = { ti: phrases[j].ctx.ti, tb: phrases[j].ctx.tb }, ns = nameSelect(SS, post[0].g, W.ll, W.m, phrases[j].qpc, ref, -1), st = SS.st[ns.si];
           /* a branch maqam is named from where it BEGINS: when the first unit's notes are those of the pooled reading, keep the first unit's name and tonic */
           const f = phrases[i].ctx, nm = sigs.has(sigOf(st.ti, st.tb)) && sigOf(f.ti, f.tb) === sigOf(st.ti, st.tb) ? { ti: f.ti, tb: f.tb } : { ti: st.ti, tb: st.tb };
-          mem.forEach(k => { if (!phrases[k].branch) phrases[k].branch = { first: i, last: j, ti: nm.ti, tb: nm.tb, gain, same: sigs.size === 1 }; });
+          /* which jins each unit is: units that repeat one another (similar pitch histograms) are the same jins; the split between the two jins is at the least similar neighbours */
+          const cosv = (a, b) => { let x = 0, y = 0, z = 0; for (let q = 0; q < NB; q++) { x += a[q] * b[q]; y += a[q] * a[q]; z += b[q] * b[q]; } return y && z ? x / Math.sqrt(y * z) : 0; };
+          let cut = 1; if (mem.length > 2) { let lo = 2; for (let q = 1; q < mem.length; q++) { const c = cosv(phrases[mem[q - 1]].H, phrases[mem[q]].H); if (c < lo) { lo = c; cut = q; } } }
+          mem.forEach((k, q) => { if (!phrases[k].branch) { phrases[k].branch = { first: i, last: j, ti: nm.ti, tb: nm.tb, gain, same: sigs.size === 1 }; phrases[k].bj = q < cut ? 0 : 1; } });
           break;
         }
       }
@@ -950,11 +953,17 @@ const secT = ti => { const T = E.TPL[ti]; if (T.kind === "base") return ti; cons
 const aliasTxt = (ti, tb) => { const a = E.aliasOf(E.TPL[ti], tb, LANG); return a ? " (" + a + ")" : ""; };
 const jtxt = (ti, tb) => E.jinsOf(ti, tb).map(j => L("jins") + " " + (LANG === "ar" ? j.ar : j.en) + " " + L("on") + " " + pname(j.rootPc)).join(" + ");
 /* section bar: the sections that make up ONE branch maqam (e.g. Zanjaran = Hijaz jins + Ajam jins) are drawn as one block named after the branch (display only; the engine's sections are untouched) */
-const dsecsOf = R => { const out = []; R.sections.forEach(s => { const p0 = R.phrases[s.first], bg = p0 && p0.branch && s.first >= p0.branch.first && s.last <= p0.branch.last ? p0.branch : null, lst = out[out.length - 1];
-  if (bg && lst && lst.bg && lst.bg.first === bg.first && lst.bg.last === bg.last) { lst.end = s.end; lst.last = s.last; } else out.push(bg ? Object.assign({}, s, { ti: bg.ti, tb: bg.tb, bg }) : s); }); return out; };
+const dsecsOf = R => { const out = [];
+  R.sections.forEach(s => { /* cut the section into runs of phrases that are inside one branch maqam and phrases that are not */
+    const runs = []; for (let i = s.first; i <= s.last; i++) { const p = R.phrases[i], bg = p && p.branch && i >= p.branch.first && i <= p.branch.last ? p.branch : null, lr = runs[runs.length - 1];
+      if (lr && ((bg && lr.bg && lr.bg.first === bg.first && lr.bg.last === bg.last) || (!bg && !lr.bg))) lr.last = i; else runs.push({ first: i, last: i, bg }); }
+    runs.forEach((r, ri) => { const st = ri === 0 ? s.start : R.phrases[r.first].start, en = ri === runs.length - 1 ? s.end : R.phrases[runs[ri + 1].first].start, lst = out[out.length - 1];
+      if (r.bg && lst && lst.bg && lst.bg.first === r.bg.first && lst.bg.last === r.bg.last) { lst.end = en; lst.last = r.last; }
+      else out.push(Object.assign({}, s, { start: st, end: en, first: r.first, last: r.last }, r.bg ? { ti: r.bg.ti, tb: r.bg.tb, bg: r.bg } : {})); }); });
+  return out; };
 /* which jins of the branch maqam a unit is: the first one is the origin jins (on the branch's tonic), the others are branch jins */
 const brJins = (p, u) => { const b = p && p.branch; if (!b) return ""; const rd = u && u.ti != null ? u : p.ctx, J = E.jinsOf(b.ti, b.tb);
-  let h = rd ? J.findIndex(x => E.circ(x.rootPc, rd.tb * E.BIN) < 30) : -1; if (h < 0) h = p === undefined ? 0 : (u && u.i === b.first ? 0 : 1); if (h >= J.length) h = J.length - 1; const jj = J[h];
+  let h = p.bj != null ? p.bj : (rd ? J.findIndex(x => E.circ(x.rootPc, rd.tb * E.BIN) < 30) : -1); if (h < 0) h = 0; if (h >= J.length) h = J.length - 1; const jj = J[h];
   return ` · <span title="${esc(jtxt(b.ti, b.tb))}">${L(h === 0 ? "jOrig" : "jBr")}: ${esc(LANG === "ar" ? jj.ar : jj.en)} ${L("on")} ${esc(pname(jj.rootPc))}</span>`; };
 const full = (ti, tb, bin) => mname(ti, tb) + " " + L("on") + " " + tname(bin === undefined ? tb : bin) + aliasTxt(ti, tb);
 const altTxt = (ti, tb) => { const a = E.sameNoteNames(ti, tb); return a.length ? `<div class="sub" style="margin-top:2px">${L("sameNotes")}: ${a.map(x => esc(full(x.ti, x.tb))).join(" · ")}</div>` : ""; };
