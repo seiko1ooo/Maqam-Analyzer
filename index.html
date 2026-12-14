@@ -95,6 +95,28 @@ tr.r{cursor:pointer}tr.r:hover,tr.act{background:var(--p3)}td.t{direction:ltr;te
 svg.hs,svg.rl{width:100%;height:auto;display:block;direction:ltr}
 footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid var(--line);padding-top:14px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tab{padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent}.tab[aria-selected=true]{border-color:var(--gold);color:var(--gold);background:var(--p2)}
+
+/* ===== 1.17x: works on phone and computer ===== */
+.tp .more,.mnav{display:none}
+#scroller,#scroller *,#padcv{touch-action:pan-x pan-y}
+@media(max-width:820px){
+ body{padding-bottom:84px}.wrap{padding:0 10px}
+ .btn{min-height:44px}.btn.sm{min-height:40px;padding:6px 12px}.tab{min-height:40px}
+ select,input[type=checkbox]{min-height:34px}input[type=checkbox]{width:22px;height:22px}
+ .tp{gap:6px;padding:6px 0}.tp .time{min-width:0;font-size:.82rem}.tp .now{order:9;flex:1 1 100%;min-width:0;font-size:.88rem}.tp .now b{font-size:1.1rem}
+ .tp .more{display:inline-flex;align-items:center;justify-content:center}
+ .tp:not(.open)>label,.tp:not(.open) #loop,.tp:not(.open) #line,.tp:not(.open) #cuts{display:none}
+ .tp.open>label{flex:1 1 45%}
+ .labels{flex-basis:70px;font-size:.66rem}.labels div{padding:0 4px}
+ .zoom{gap:8px}.zoom .btn{min-width:54px}
+ .secs{grid-template-columns:1fr!important}
+ #tbl{font-size:.8rem}
+ .mnav{display:flex;position:fixed;bottom:14px;inset-inline-start:14px;z-index:40;flex-direction:column;gap:8px;align-items:flex-start}
+ .mnav .fab{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--gold);background:var(--p2);color:var(--gold);font-size:1.3rem;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+ .mnav .menu{display:none;flex-direction:column;gap:6px;background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 2px 14px rgba(0,0,0,.45)}
+ .mnav.open .menu{display:flex}.mnav .menu button{text-align:start;min-height:42px;border:0;border-radius:8px;background:transparent;padding:6px 14px;font-size:1rem}
+ .mnav .menu button:active{background:var(--p1)}
+}
 </style>
 </head>
 <body>
@@ -142,6 +164,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
   <section class="card" id="summary"></section>
   <div class="tp" id="tp">
     <button class="play" id="play" type="button" aria-label="Play"></button>
+    <button class="btn sm more" id="tpmore" type="button" aria-label="more" aria-expanded="false">⚙</button>
     <button class="btn sm" id="prev" type="button">⏮</button><button class="btn sm" id="next" type="button">⏭</button>
     <span class="time" id="time">00:00.0 / 00:00.0</span>
     <span class="now" id="now"></span>
@@ -162,6 +185,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
   <div id="sx_secs"><h2 id="h_secs"></h2><div class="secs" id="secs"></div></div>
   <div id="sx_tbl"><h2 id="h_tbl"></h2><div class="scroll"><table id="tbl"></table></div></div>
 </div>
+<div class="mnav" id="mnav"><div class="menu" id="mmenu"></div><button class="fab" id="mfab" type="button" aria-label="menu" aria-expanded="false">☰</button></div>
 <footer id="foot"></footer>
 <details class="verbox" id="verbox"><summary id="ver" dir="ltr"></summary><ol id="vlog" class="vlog"></ol></details>
 <div class="credit" id="credit" dir="ltr">by Ahmed El-Sayed Ali</div>
@@ -250,7 +274,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
   const P = { GAP: 0.45, VALLEY_GAP: 0.2, MIN_PH: 2.5, MAX_PH: 14, MINM: 60, GAM: 0.25, PRIOR: 4,
               CONF_TEMP: 1 / 15,   // heuristic temperature of the posterior (NOT a calibrated probability; see README / validation)
               CONF_MIN: 0.5,
-              SPLIT_MIN: 3, SPLIT_GAIN: 28, SM: 0, SMK: 2, COVER_MIN: 0.78, RUN_TONIC: 1, RUN_LAST: 2, RUN_SPLIT: 1, RUN_MIN: 12, W_CAD: 6, W_DW: 3, W_BOT: 3, W_PREV: 6, TAHWILA_MAX: 25, MERGE: 1, MERGE_MAX: 25, ADJ_W_END: 0, SAMEPH: 1, SAMEPH_COS: 0.75, SAMEPH_COS_W: 0.6, REPEAT: 1, ADJ_SIM: 0.6, REPEAT: 1, REP_LMIN: 6, REP_MATCH: 0.3, REP_MIN: 10, CANON_OFF: 0, BR_NONCANON: 1, ADJ_WEAK: 0, NAME_MCAP: 1e9, MSPLIT: 1, MSPLIT_M: 45, MSPLIT_COS: 0.4, BD_SAME: 10, BD_CHANGE: 50, BRANCH: 1, BRANCH_SEC: 0, BRANCH_GAIN: 10, BRANCH_MAX: 45, SETTLE: 1, SETTLE_TAIL: 0.8, SETTLE_MASS: 8, SETTLE_SHARE: 0.55, SETTLE_MAX: 14, MOTIF: 1, MOTIF_MIN: 1.2, MOTIF_MAX: 8, MOTIF_TOL: 45 };   // in-phrase maqam change: each part >= 3 s, fit gain over a single reading     // below this a phrase is labelled "uncertain"
+              CADTAG: 1, CUTRULE: (typeof process!=="undefined"&&process.env&&process.env.CUTRULE!=null)?+process.env.CUTRULE:1, SCALE_NOTE: (typeof process!=="undefined"&&process.env&&process.env.SCALE_NOTE!=null)?+process.env.SCALE_NOTE:1, TWICE: 1, TWICE_COST: 35, TWICE_MIN: 8, TWICE_MAX: 24, REPUNI: 0, REPUNI_SIM: 0.85, REPUNI_WIN: 2, REPUNI_LAG: 8, SPLIT_MIN: 3, SPLIT_GAIN: 28, SM: 0, SMK: 2, COVER_MIN: 0.78, RUN_TONIC: 1, RUN_LAST: 2, RUN_SPLIT: 1, RUN_MIN: 12, W_CAD: 6, W_DW: 3, W_BOT: 3, W_PREV: 6, TAHWILA_MAX: 25, MERGE: 1, MERGE_MAX: 25, ADJ_W_END: 0, SAMEPH: 1, SAMEPH_COS: 0.75, SAMEPH_COS_W: 0.6, REPEAT: 1, ADJ_SIM: 0.6, REPEAT: 1, REP_LMIN: 6, REP_MATCH: 0.3, REP_MIN: 10, CANON_OFF: 0, BR_NONCANON: 1, ADJ_WEAK: 0, NAME_MCAP: 1e9, MSPLIT: 1, MSPLIT_M: 45, MSPLIT_COS: 0.4, BD_SAME: 10, BD_CHANGE: 50, BRANCH: 1, BRANCH_SEC: 0, BRANCH_GAIN: 10, BRANCH_MAX: 45, SETTLE: 1, SETTLE_TAIL: 0.8, SETTLE_MASS: 8, SETTLE_SHARE: 0.55, SETTLE_MAX: 14, MOTIF: 1, MOTIF_MIN: 1.2, MOTIF_MAX: 8, MOTIF_TOL: 45 };   // in-phrase maqam change: each part >= 3 s, fit gain over a single reading     // below this a phrase is labelled "uncertain"
   const mod = (a, n) => ((a % n) + n) % n;
   const circ = (a, b) => Math.abs(mod(a - b + 600, 1200) - 600);
   const tick = () => new Promise(r => setTimeout(r, 0));
@@ -563,6 +587,39 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
     { const R = Math.round(1.5 * FPS / st); let found = -1; for (let i = Math.floor(a / st); i < Math.floor(b / st) && found < 0; i++) { if (pc[i] < 0) continue; let M = 0, N = 0; for (let k = i; k < Math.min(m - L, i + R); k++) { const x = pc[k], y = pc[k + L]; if (x < 0 || y < 0) continue; N++; const d = Math.abs(x - y); if ((d > 600 ? 1200 - d : d) < 60) M++; } if (N >= 12 && M / N >= 0.6) found = i; } if (found >= 0) a = found * st; }
     return { a, b: Math.min(b, a + L * st - 1), lag: L * st };
   }
+  /* v1.30 experimental (REPUNI, OFF by default, optional) — stretches of the singing that come back almost note for note (same pitch contour at the same speed).
+     Returns [{a,b,lag}] in frames: the stretch [a,b] is sung again at [a+lag,b+lag]. */
+  function repeatSegs(cents, n) {
+    const st = 5, m = Math.floor(n / st), pc = new Float32Array(m);
+    for (let i = 0; i < m; i++) { let v = []; for (let k = 0; k < st; k++) { const q = cents[i * st + k]; if (!isNaN(q)) v.push(mod(q, 1200)); } pc[i] = v.length >= 3 ? v.sort((x, y) => x - y)[v.length >> 1] : -1; }
+    const fps = FPS / st, W = Math.round(P.REPUNI_WIN * fps), lmin = Math.round(P.REPUNI_LAG * fps), segs = [], mt = new Int8Array(m);
+    for (let l = lmin; l < m - W; l++) {
+      const L = m - l; for (let i = 0; i < L; i++) { const p = pc[i], q = pc[i + l]; if (p < 0 || q < 0) mt[i] = -1; else { const d = Math.abs(p - q); mt[i] = (d > 600 ? 1200 - d : d) < 40 ? 1 : 0; } }
+      let mm = 0, nn = 0, cur = null;
+      for (let i = 0; i < L; i++) { if (mt[i] >= 0) { nn++; mm += mt[i]; } if (i >= W && mt[i - W] >= 0) { nn--; mm -= mt[i - W]; }
+        if (i >= W - 1 && nn >= 0.7 * W && mm / nn >= P.REPUNI_SIM) { if (cur && i - cur.e <= 1) cur.e = i; else { cur = { l, s: i - W + 1, e: i }; segs.push(cur); } } }
+    }
+    segs.sort((x, y) => (y.e - y.s) - (x.e - x.s)); const used = new Uint8Array(m + 1), out = [];
+    for (const g of segs) { const a0 = g.s, b0 = g.e + W; let ov = 0; for (let i = a0 + g.l; i < Math.min(m, b0 + g.l); i++) if (used[i]) ov++; for (let i = a0; i < Math.min(m, b0); i++) if (used[i]) ov++;
+      if (ov > 0.3 * (b0 - a0)) continue; for (let i = a0; i < Math.min(m, b0); i++) used[i] = 1; for (let i = a0 + g.l; i < Math.min(m, b0 + g.l); i++) used[i] = 1; out.push({ a: a0 * st, b: Math.min(n - 1, b0 * st), lag: g.l * st }); }
+    return out.sort((x, y) => x.a - y.a);
+  }
+  /* v1.30 experimental (TWICE, OFF by default) — a phrase sung TWICE in a row (the second time ornamented differently or a bit slower): found by dynamic time warping of the pitch classes of two neighbouring stretches of equal length L.
+     Returns [{a, b, lag}] like repeatSegs: [a,b] is sung again at [a+lag, b+lag], lag = L. */
+  function twiceSegs(cents, n) {
+    const st = 5, fps = FPS / st, m = Math.floor(n / st), pc = new Float32Array(m);
+    for (let i = 0; i < m; i++) { let v = []; for (let k = 0; k < st; k++) { const q = cents[i * st + k]; if (!isNaN(q)) v.push(mod(q, 1200)); } pc[i] = v.length >= 3 ? v.sort((x, y) => x - y)[v.length >> 1] : -1; }
+    const seg = (a, b) => { const o = []; for (let i = a; i < b && i < m; i++) if (pc[i] >= 0) o.push(pc[i]); return o; };
+    const dtw = (A, B) => { const N = A.length, M = B.length; let prev = new Float64Array(M + 1).fill(1e9), cur = new Float64Array(M + 1); prev[0] = 0;
+      for (let i = 1; i <= N; i++) { cur[0] = 1e9; for (let j = 1; j <= M; j++) { const d = Math.abs(A[i - 1] - B[j - 1]), c = d > 600 ? 1200 - d : d; cur[j] = c + Math.min(prev[j], cur[j - 1], prev[j - 1]); } const t = prev; prev = cur; cur = t; } return prev[M] / (N + M); };
+    const cand = [], step = Math.round(1 * fps);
+    for (let t = 0; t + 2 * P.TWICE_MIN * fps < m; t += step) { let best = null;
+      for (let L = P.TWICE_MIN; L <= P.TWICE_MAX; L += 1) { const Lf = Math.round(L * fps); if (t + 2 * Lf > m) break; const A = seg(t, t + Lf), B = seg(t + Lf, t + 2 * Lf); if (A.length < 0.5 * Lf || B.length < 0.5 * Lf) continue; const d = dtw(A, B); if (!best || d < best.d) best = { d, L: Lf, t }; }
+      if (best && best.d <= P.TWICE_COST) cand.push(best); }
+    cand.sort((x, y) => x.d - y.d); const used = new Uint8Array(m + 1), out = [];
+    for (const c of cand) { let ov = 0; for (let i = c.t; i < c.t + 2 * c.L; i++) if (used[i]) ov++; if (ov > 0.2 * 2 * c.L) continue; for (let i = c.t; i < c.t + 2 * c.L; i++) used[i] = 1; out.push({ a: c.t * st, b: (c.t + c.L) * st - 1, lag: c.L * st }); }
+    return out.sort((x, y) => x.a - y.a);
+  }
   function findPhrases(tr, ref) {
     const { cents, rms } = tr, n = cents.length;
     if (!n) return [];
@@ -652,6 +709,40 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
       }
       for (let q = cuts.length - 1; q >= 0; q--) { const [j, c] = cuts[q]; spans.splice(j, 1, [spans[j][0], c - 1], [c, spans[j][1]]); }
     }
+    /* v1.24 experimental (CUTRULE) — automatic mode only: a phrase is also cut where the NOTES change (the melody moves to another maqam/scale), with or without a pause.
+       Uses the same fit-gain test as the in-phrase split, but the pieces become real phrases. Never runs when the person marked the cuts. */
+    if (P.CUTRULE && ref && !tr.cutFrames) {
+      const SS2 = getStates(ref.bin % 10), ns = [];
+      for (const [a, b] of spans) {
+        if (blocks.has(a) || b - a < 2 * Math.round(P.SPLIT_MIN * FPS)) { ns.push([a, b]); continue; }
+        const cs = splitPoints(SS2, cents, tr.w, a, b, 0);
+        if (!cs.length) { ns.push([a, b]); continue; }
+        const edges = [a, ...cs, b + 1]; for (let k = 0; k < edges.length - 1; k++) ns.push([edges[k], edges[k + 1] - 1]);
+      }
+      spans = ns;
+    }
+    /* v1.30 experimental (REPUNI) — a cut inside one copy of a repeated stretch is made at the same place in the other copy, so both copies are cut the same way (lazma sung twice = same phrases) */
+    let reps = null; const repEdges = new Set();
+    if ((P.REPUNI || P.TWICE) && !tr.cutFrames && n > (P.TWICE ? 90 : 20) * FPS) {
+      reps = P.TWICE ? twiceSegs(cents, n) : repeatSegs(cents, n);
+      if (P.TWICE) { /* each double = exactly two phrases (the two copies), whatever cuts were inside */
+        reps.forEach(g => { const A0 = g.a, M0 = g.a + g.lag, B0 = g.b + g.lag, ns = [];
+          spans.forEach(([x, y]) => { if (y < A0 || x > B0) { ns.push([x, y]); return; } if (x < A0 - 10) ns.push([x, A0 - 1]); if (y > B0 + 10) ns.push([B0 + 1, y]); });
+          ns.push([A0, M0 - 1], [M0, B0]); ns.sort((p, q) => p[0] - q[0]); spans.splice(0, spans.length, ...ns); blocks.add(A0); blocks.add(M0); repEdges.add(A0); repEdges.add(M0); repEdges.add(B0 + 1); const nx = spans.find(([x]) => x > B0); if (nx) repEdges.add(nx[0]); });
+        reps.forEach(g => {}); } const cutsU = [], tol = Math.round(0.5 * FPS), edge = Math.round(0.6 * FPS);
+      const hasEdge = t => spans.some(([a, b]) => Math.abs(a - t) <= tol || Math.abs(b - t) <= tol);
+      if (!P.TWICE) reps.forEach(g => { [g.a, g.b, g.a + g.lag, g.b + g.lag].forEach(t => { if (t > 0 && t < n - 1 && !hasEdge(t)) cutsU.push(t); }); });
+      if (!P.TWICE) reps.forEach(g => { spans.forEach(([a]) => { if (a > g.a + edge && a < g.b - edge && !hasEdge(a + g.lag)) cutsU.push(a + g.lag); if (a > g.a + g.lag + edge && a < g.b + g.lag - edge && !hasEdge(a - g.lag)) cutsU.push(a - g.lag); }); });
+      cutsU.sort((x, y) => x - y).forEach(t0 => { const k = spans.findIndex(([a, b]) => a + edge < t0 && b - edge > t0 && !blocks.has(a)); if (k < 0) return; let c = t0, mn = 1e9; for (let i = Math.max(spans[k][0] + 1, t0 - Math.round(0.3 * FPS)); i <= Math.min(spans[k][1] - 1, t0 + Math.round(0.3 * FPS)); i++) if (env[i] < mn) { mn = env[i]; c = i; }
+        repEdges.add(c); spans.splice(k, 1, [spans[k][0], c - 1], [c, spans[k][1]]); });
+    }
+    /* v1.30 experimental (MELCUT) — automatic mode only: cut at the melody-based phrase ends that the pauses alone missed */
+    if (P.MELCUT && !tr.cutFrames && n > 10 * FPS) {
+      const mc = melodyCuts(cents, n), mn = Math.round(P.MELCUT_MIN * FPS), tol = Math.round(2 * FPS);
+      mc.forEach(t => { if (spans.some(([a, b]) => Math.abs(a - t) <= tol || Math.abs(b - t) <= tol)) return; const k = spans.findIndex(([a, b]) => a + mn < t && b - mn > t && !blocks.has(a)); if (k < 0) return;
+        let c = t, m0 = 1e9; for (let i = Math.max(spans[k][0] + 1, t - Math.round(0.3 * FPS)); i <= Math.min(spans[k][1] - 1, t + Math.round(0.3 * FPS)); i++) if (env[i] < m0) { m0 = env[i]; c = i; }
+        spans.splice(k, 1, [spans[k][0], c - 1], [c, spans[k][1]]); });
+    }
     const out = [];
     const split = (a, b) => {
       if ((b - a) / FPS <= P.MAX_PH || blocks.has(a)) { out.push([a, b]); return; }
@@ -661,6 +752,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
     };
     spans.forEach(([a, b]) => split(a, b));
     if (rep) out.repeat = { a: rep.a, b: rep.b, lag: rep.lag };
+    if (reps) { out.reps = reps; out.repEdges = repEdges; }
     return out;
   }
 
@@ -861,7 +953,7 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
       const groups = []; let cur = null;
       phrases.forEach((ph, i) => {
         const okc = ph.ctx && !ph.parts;
-        if (cur && okc && !cur.hasParts && !(tr.cutFrames && tr.cutFrames.some(m => m >= phrases[cur.idx[cur.idx.length - 1]].b && m <= ph.a)) && cur.ti === ph.ctx.ti && cur.tb === ph.ctx.tb && blkOf(ph) === blkOf(phrases[cur.idx[0]]) && (blkOf(ph) >= 0 || ph.end - phrases[cur.idx[0]].start <= P.MERGE_MAX)) cur.idx.push(i);
+        if (cur && okc && !cur.hasParts && !(tr.cutFrames && tr.cutFrames.some(m => m >= phrases[cur.idx[cur.idx.length - 1]].b && m <= ph.a)) && !(spans.repEdges && spans.repEdges.has(ph.a)) && cur.ti === ph.ctx.ti && cur.tb === ph.ctx.tb && blkOf(ph) === blkOf(phrases[cur.idx[0]]) && (blkOf(ph) >= 0 || ph.end - phrases[cur.idx[0]].start <= P.MERGE_MAX)) cur.idx.push(i);
         else { cur = { idx: [i], ti: okc ? ph.ctx.ti : -1, tb: okc ? ph.ctx.tb : -1, hasParts: !!ph.parts }; groups.push(cur); }
       });
       /* v1.16 experimental — two groups that were joined only because they inherited the same context reading are split again when each side has enough sound of its own and the pitch-class histograms of the two sides are very different (cosine below MSPLIT_COS) (e.g. a phrase sung twice, then a different phrase sung twice) */
@@ -916,6 +1008,22 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
       if (A && B && A !== B && A.local && B.local && !A.unclear && !B.unclear) {
         const w = A.mass * A.local.conf >= B.mass * B.local.conf ? A : B, o = w === A ? B : A; o.local = Object.assign({}, w.local, { repeatOf: true }); o.ctx = Object.assign({}, o.ctx, { ti: w.ctx.ti, tb: w.ctx.tb, repeatFixed: true });
       }
+    }
+    /* v1.30 experimental (REPUNI) — the two copies of a repeated stretch (same contour, even a short lazma) are ONE phrase: both get ONE reading, from the evidence of both copies pooled (or the clearer copy's reading when both are already clear) */
+    if ((P.REPUNI || P.TWICE) && spans.reps && spans.reps.length) {
+      const al = Math.round(0.8 * FPS), done = new Set();
+      spans.reps.forEach(g => phrases.forEach(p => { if (done.has(p) || p.a < g.a - al || p.b > g.b + al || !p.H) return;
+        const q = phrases.find(x => x !== p && !done.has(x) && x.H && Math.abs(x.a - (p.a + g.lag)) <= al && Math.abs(x.b - (p.b + g.lag)) <= al); if (!q) return;
+        const clear = x => x.local && !x.unclear && !x.local.uncertain;
+        if (clear(p) && clear(q)) { const w = p.mass * p.local.conf >= q.mass * q.local.conf ? p : q, o = w === p ? q : p; done.add(p); done.add(q);
+          if (o.local.ti === w.local.ti && o.local.tb === w.local.tb) return;
+          o.local = Object.assign({}, w.local, { repuni: true }); o.ctx = Object.assign({}, o.ctx, { ti: w.local.ti, tb: w.local.tb, repeatFixed: true }); return; }
+        const Hs = new Float64Array(NB); for (let b = 0; b < NB; b++) Hs[b] = p.H[b] + q.H[b]; const m = sum(Hs); if (m < P.MINM) return;
+        const ll = llStates(SS, Hs.map(v => v / m), 1), post = groupPosterior(SS, ll, m), ref0 = p.ctx && !p.ctx.inherited ? { ti: p.ctx.ti, tb: p.ctx.tb } : (q.ctx && !q.ctx.inherited ? { ti: q.ctx.ti, tb: q.ctx.tb } : null);
+        const ns = nameSelect(SS, post[0].g, ll, m, p.qpc != null ? p.qpc : q.qpc, ref0, -1), st = SS.st[ns.si];
+        const loc = { ti: st.ti, tb: st.tb, conf: post[0].p, nameConf: ns.nameConf, uncertain: post[0].p < P.CONF_MIN, repuni: true };
+        if (loc.uncertain && (clear(p) || clear(q))) return;
+        [p, q].forEach(x => { x.local = Object.assign({}, loc); x.unclear = false; x.ctx = Object.assign({}, x.ctx || {}, { ti: st.ti, tb: st.tb, repeatFixed: true }); delete x.ctx.inherited; }); done.add(p); done.add(q); }));
     }
     /* v1.16 experimental — the same phrase, wherever it comes in the song, gets the same reading (SAMEPH): a phrase with the same note set as a stronger phrase whose pitch-class histogram is nearly identical (cosine >= SAMEPH_COS) takes that phrase's name; the strongest = most sound x confidence */
     if (P.SAMEPH) {
@@ -983,7 +1091,19 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
         sections.forEach(sg => { if (main && sg.ti === main.ti && sg.tb === main.tb) { sg.role = "main"; sg.kind = "main"; } sg.jins = jinsOf(sg.ti, sg.tb); });
       }
     }
-    return { tr, H, rank, top, qpc, phrases, sections, main, transitions, dur, gOff, cover, diffuse, repeat: repInfo ? { start: repInfo.a / FPS, end: repInfo.b / FPS, lag: repInfo.lag / FPS } : null, journey,
+    /* v1.24 experimental (SCALE_NOTE) — automatic mode only: phrases of the same scale share one reading (context + SAMEPH); when a phrase's own reading is a DIFFERENT scale it keeps the shared reading and carries a note naming that scale */
+    if (P.SCALE_NOTE && !tr.exact) phrases.forEach(ph => { ph.note = null; if (ph.unclear || !ph.ctx || ph.ctx.inherited || !ph.local || ph.local.uncertain) return;
+      if (sigOf(ph.local.ti, ph.local.tb) !== sigOf(ph.ctx.ti, ph.ctx.tb)) ph.note = { kind: "scale", ti: ph.local.ti, tb: ph.local.tb, conf: ph.local.conf }; });
+    /* 1.17x (CADTAG) — DISPLAY ONLY, both modes, changes no reading: where a phrase lands. .cad = { note, same, tasleem }. same = a maqam on the SAME notes whose tonic is the phrase's final note (when that note is not the tonic of its own reading); tasleem = the last seconds read as a different set of notes. */
+    if (P.CADTAG) phrases.forEach(ph => { const l = ph.local; if (!l || ph.unclear || ph.qpc == null) return;
+      const cad = {}; const sg = sigOf(l.ti, l.tb);
+      if (circ(ph.qpc, l.tb * BIN) >= 30) { let best = null; SS.st.forEach((st, si) => { if (sigOf(st.ti, st.tb) === sg && circ(st.tb * BIN, ph.qpc) < 30) { const v = ph.ll ? ph.ll[si] : 0; if (!best || v > best.v) best = { ti: st.ti, tb: st.tb, v }; } }); cad.note = ph.qpc; cad.same = best ? { ti: best.ti, tb: best.tb } : null; }
+      const tl = Math.round(P.SETTLE_TAIL * FPS), a0 = Math.max(ph.a, ph.b - tl);
+      if (ph.b - ph.a > 2 * tl) { const Ht = smooth(hist(cents, tr.w, a0, ph.b), 2), mt = sum(Ht);
+        if (mt >= P.MINM / 2) { const llt = llStates(SS, Ht, mt), post = groupPosterior(SS, llt, mt), lst = SS.st.find(s => s.ti === l.ti && s.tb === l.tb);
+          if (lst && post[0].g !== lst.g && post[0].p >= 0.5) { const ns = nameSelect(SS, post[0].g, llt, mt, ph.qpc, { ti: l.ti, tb: l.tb }, -1), st = SS.st[ns.si]; cad.tasleem = { ti: st.ti, tb: st.tb, conf: post[0].p }; } } }
+      if (cad.same !== undefined || cad.tasleem) ph.cad = cad; });
+    return { _SS: SS, tr, H, rank, top, qpc, phrases, sections, main, transitions, dur, gOff, cover, diffuse, repeat: repInfo ? { start: repInfo.a / FPS, end: repInfo.b / FPS, lag: repInfo.lag / FPS } : null, journey,
              voiced: (() => { let v = 0; for (let i = 0; i < n; i++) if (!isNaN(cents[i])) v++; return v / FPS; })() };
   }
 
@@ -1023,13 +1143,31 @@ footer{margin-top:34px;color:var(--mut);font-size:.88rem;border-top:1px solid va
     return { mn, mx, perSec };
   }
 
+  /* 1.17x (SECTION FIT, display only) — the ONE maqam that suits a whole sung section: the notes of all its phrases pooled, plus where it ends (rukuz) and where it starts (entry).
+     Every maqam on every tonic is scored: fit of the notes + landing on the tonic (or a degree) + starting on the tonic / 5th / a degree. */
+  function sectionFit(R, first, last) {
+    const SS = R._SS, Ph = R.phrases; if (!SS || !Ph[first] || !Ph[last]) return null;
+    const Hs = new Float64Array(NB); for (let i = first; i <= last; i++) { const h = Ph[i].H; if (h) for (let b = 0; b < NB; b++) Hs[b] += h[b]; }
+    const m = sum(Hs); if (m < P.MINM) return null;
+    const ll = llStates(SS, Hs.map(v => v / m), 1), lp = Ph[last], rk = lp.cad && lp.cad.note != null ? lp.cad.note : lp.qpc;
+    let ent = null; { const c = R.tr.cents, a = Ph[first].a, cnt = new Float64Array(24); let k = 0; for (let i = a; i < Math.min(c.length, a + 75); i++) if (!isNaN(c[i])) { cnt[Math.round(mod(c[i], 1200) / 50) % 24]++; k++; } if (k >= 10) { let bi = 0; for (let j = 1; j < 24; j++) if (cnt[j] > cnt[bi]) bi = j; ent = bi * 50; } }
+    let best = null;
+    SS.st.forEach((st, si) => { const T = TPL[st.ti]; if (!(T.kind === "base" || canonTonic(T, st.tb))) return;
+      const ton = st.tb * BIN, onDeg = (pc, tol) => T.degrees.some(d => circ(mod(ton + d, 1200), pc) < tol);
+      let v = P.GAM * Math.min(m, P.NAME_MCAP) * ll[si];
+      if (rk != null) v += circ(rk, ton) < 30 ? 6 : onDeg(rk, 30) ? 1 : -4;
+      if (ent != null) v += circ(ent, ton) < 30 ? 3 : circ(ent, mod(ton + 700, 1200)) < 40 ? 2 : onDeg(ent, 30) ? 0.5 : -2;
+      if (canonTonic(T, st.tb)) v += 1; if (T.kind === "branch") v -= 1;
+      if (!best || v > best.v) best = { ti: st.ti, tb: st.tb, v }; });
+    return best ? { ti: best.ti, tb: best.tb } : null;
+  }
   async function analyze(x, opt) {
     opt = opt || {};
     const tr = await getTrack(x, opt.fmin || 80, opt.progress);
     return summarize(tr, x.length / SR, opt);
   }
 
-  const api = { cleanPitch, SR, HOP, BIN, NB, FPS, P, TPL, D, nameOf, pcInfo, tonicName, getTrack, summarize, analyze, maskTrack, wavePeaks, sigOf, sameNoteNames, aliasOf, jinsOf, mod, circ, findPhrases };
+  const api = { cleanPitch, SR, HOP, BIN, NB, FPS, P, TPL, D, nameOf, pcInfo, tonicName, getTrack, summarize, analyze, maskTrack, wavePeaks, sigOf, sameNoteNames, aliasOf, jinsOf, mod, circ, findPhrases, sectionFit };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.MaqamEngine = api;
 })(typeof self !== "undefined" ? self : this);
 </script>
@@ -1193,9 +1331,50 @@ const L = k => T[LANG][k] != null ? T[LANG][k] : k;
 const mname = (ti, tb) => E.nameOf(E.TPL[ti], tb, LANG), tname = tb => E.tonicName(tb, LANG), pname = pc => { const p = E.pcInfo(pc); return LANG === "en" ? p.en : p.ar; };
 const jtxt = (ti, tb) => E.jinsOf(ti, tb).map(j => L("jins") + " " + (LANG === "ar" ? j.ar : j.en) + " " + L("on") + " " + pname(j.rootPc)).join(" + ");
 /* section bar: the sections that make up ONE branch maqam (e.g. Zanjaran = Hijaz jins + Ajam jins) are drawn as one block named after the branch (display only; the engine's sections are untouched) */
-const dsecsOf = R => { const out = []; R.sections.forEach(s => { const p0 = R.phrases[s.first], bg = p0 && p0.branch && s.first >= p0.branch.first && s.last <= p0.branch.last ? p0.branch : null, lst = out[out.length - 1];
-  if (bg) { if (lst && lst.bg && lst.bg.first === bg.first && lst.bg.last === bg.last) { lst.end = s.end; lst.last = s.last; } else out.push(Object.assign({}, s, { ti: bg.ti, tb: bg.tb, bg })); }
-  else splitSec(R, s).forEach(x => out.push(x)); }); return out; };
+const dsecsOf = R => songSecs(R);
+/* 1.17x (SONG SECTIONS, display only, changes no reading): a section = a stretch of singing between two instrumental gaps (>= SEC_GAP s with no phrase).
+   Its name comes from its ENTRY (reading of its first phrase) and its RUKUZ (where its last phrase lands): entry = rukuz -> that maqam, whatever happens in the middle;
+   rukuz = the song's first entry -> that maqam; otherwise the rukuz, with "entered from X". The song's maqam = the one sung most AND landed on most. */
+let SEC_GAP = 8; try { const v = +localStorage.getItem("maqam_secgap"); if (v >= 1 && v <= 60) SEC_GAP = v; } catch (e) {}
+window.setSecGap = v => { v = +v; if (!(v >= 1 && v <= 60)) return; SEC_GAP = v; try { localStorage.setItem("maqam_secgap", v); } catch (e) {} S.lanes.forEach(l => { if (l.res) delete l.res._ss; }); Object.values(S.vcache || {}).forEach(r => { if (r) delete r._ss; }); renderAll(); };
+const sameMq = (a, b) => !!a && !!b && E.sigOf(a.ti, a.tb) === E.sigOf(b.ti, b.tb) && E.circ(a.tb * E.BIN, b.tb * E.BIN) < 30;
+const songSecs = R => { if (R._ss && R._ssg === SEC_GAP) return R._ss; R._ssg = SEC_GAP; const P = R.phrases, gs = [];
+  /* the music between two sections = a stretch with no singing, measured from the voiced frames themselves, so it is the same in automatic and manual (manual cuts leave no gap between phrases, and one manual phrase may even hold the music) */
+  const cv = R.tr && R.tr.cents, FR = 50;
+  if (cv && cv.length) { const n = cv.length, pre = new Int32Array(n + 1); for (let i = 0; i < n; i++) pre[i + 1] = pre[i] + (isNaN(cv[i]) ? 0 : 1);
+    const sing = i => { const a = Math.max(0, i - FR / 2), b = Math.min(n, i + FR / 2); return (pre[b] - pre[a]) >= 0.3 * (b - a); };
+    let s = -1, lastS = -1; const runs = [];
+    for (let i = 0; i < n; i++) { if (sing(i)) { if (s < 0) s = i; lastS = i; } else if (s >= 0 && i - lastS >= SEC_GAP * FR) { runs.push([s, lastS]); s = -1; } }
+    if (s >= 0) runs.push([s, lastS]);
+    runs.filter(([a, b]) => b - a >= 3 * FR).forEach(([a, b]) => { let f = -1, l = -1; P.forEach((p, k) => { if (p.b > a && p.a < b) { if (f < 0) f = k; l = k; } }); if (f >= 0) gs.push({ first: f, last: l, start: a / FR, end: b / FR }); });
+  } else P.forEach((p, i) => { const g = gs[gs.length - 1]; if (g && p.start - P[i - 1].end < SEC_GAP) { g.last = i; g.end = p.end; } else gs.push({ first: i, last: i, start: p.start, end: p.end }); });
+  const own = p => p && p.local && !p.local.uncertain && p.local.ti != null ? { ti: p.local.ti, tb: p.local.tb } : null;
+  gs.forEach(g => { let X = null, unc = false;
+    for (let k = g.first; k <= Math.min(g.last, g.first + 1) && !X; k++) X = own(P[k]);
+    if (!X) { const c = P[g.first].ctx; X = c ? { ti: c.ti, tb: c.tb } : null; unc = true; }
+    let Y = null; const lp = P[g.last];
+    if (lp.cad && lp.cad.same) Y = { ti: lp.cad.same.ti, tb: lp.cad.same.tb };
+    for (let k = g.last; k >= Math.max(g.first, g.last - 1) && !Y; k--) Y = own(P[k]);
+    if (!Y) { const c = lp.ctx; Y = c ? { ti: c.ti, tb: c.tb } : null; unc = true; }
+    g.X = X; g.Y = Y; g.unc0 = unc; });
+  const Z = gs.length ? gs[0].X : null;
+  gs.forEach((g, i) => { const X = g.X, Y = g.Y; g.from = null;
+    if (!X && !Y) { g.ti = null; return; }
+    if (!X || !Y || sameMq(X, Y)) { const n = Y || X; g.ti = n.ti; g.tb = n.tb; }
+    else if (i > 0 && sameMq(Y, Z)) { g.ti = Y.ti; g.tb = Y.tb; }
+    else { const f = E.sectionFit ? E.sectionFit(R, g.first, g.last) : null; g.ti = f ? f.ti : Y.ti; g.tb = f ? f.tb : Y.tb; g.from = X; g.fit = !!f; } });
+  const ok = gs.filter(g => g.ti != null);
+  /* the song's maqam: the one sung for most of the time (phrases' own readings) and landed on most (sections' rukuz) */
+  const cl = []; const add = (r, dRep, dFoc) => { let c = cl.find(x => sameMq(x.r, r)); if (!c) { c = { r, rep: 0, foc: 0, v: {} }; cl.push(c); } c.rep += dRep; c.foc += dFoc; const k = r.ti + "@" + r.tb; c.v[k] = (c.v[k] || { ti: r.ti, tb: r.tb, d: 0 }); c.v[k].d += dRep + dFoc; };
+  let tr = 0, tf = 0;
+  P.forEach(p => { const r = own(p); if (!r) return; const d = (p.end - p.start) || 1, w = d * Math.max(0.2, p.local.conf || 0); tr += w; add(r, w, 0);
+    let ld = null; if (p.cad && p.cad.same) ld = { ti: p.cad.same.ti, tb: p.cad.same.tb }; else if (p.qpc != null && E.circ(p.qpc, r.tb * E.BIN) < 30) ld = r;
+    if (ld) { tf += w; add(ld, 0, w); } });
+  let best = null; cl.forEach(c => { c.s = (tr ? 0.5 * c.rep / tr : 0) + (tf ? 0.5 * c.foc / tf : 0); });
+  cl.sort((a, b) => b.s - a.s); best = cl[0]; if (best && cl[1] && best.s - cl[1].s < 0.02 && Z) { const z = cl.find(c => sameMq(c.r, Z)); if (z && best.s - z.s < 0.02) best = z; }
+  let song = null; if (best) { const t = Object.values(best.v).sort((a, b) => b.d - a.d)[0]; song = { ti: t.ti, tb: t.tb, score: best.s }; }
+  const out = ok.map(g => ({ first: g.first, last: g.last, start: g.start, end: g.end, ti: g.ti, tb: g.tb, from: g.from, X: g.X, Y: g.Y, uncertain: g.unc0, conf: null, nPh: g.last - g.first + 1, kind: song && sameMq(g, song) ? "main" : "change", jins: null }));
+  out.song = song; R._ss = out; return out; };
 /* a section follows the reading each phrase is shown with (the strip): consecutive phrases whose reading belongs to the same family are one block (Ushaq Masri -> Nahawand block, Bayati -> Bayati block); unsure phrases join the block before */
 const splitSec = (R, s) => { if (s.ti == null) return [s]; const runs = []; let cur = null;
   for (let k = s.first; k <= s.last; k++) { const p = R.phrases[k], l0 = p && p.local, ok0 = l0 && !l0.uncertain && l0.ti != null, as = !ok0 && p && p.ctx && $("assume") && $("assume").checked, l = ok0 ? l0 : as ? p.ctx : null, ok = !!(ok0 || as), fam = ok ? secT(l.ti) : null;
@@ -1215,7 +1394,7 @@ const brJn = (p, u) => { const b = p && p.branch, rd = brRd(p, u); if (!b) retur
   return same ? "" : ` <span class="sub" title="${esc(jtxt(b.ti, b.tb))}">↳ ${L("jBranch")}: ${brName(b)}</span>`; };
 const ctxTxt = (p, u) => { const c = p && p.ctx, own = u && u.ti != null ? u : null; if (!c || !own || c.inherited) return ""; return secT(c.ti) !== secT(own.ti) ? ` <span class="sub">· ${L("ctxRead")}: ${esc(mname(secT(c.ti), c.tb))}</span>` : ""; };
 const kcls = s => s.kind === "main" ? "main" : s.kind === "tahwila" ? "tah" : s.kind === "rest" ? "rest" : "chg";
-const kpre = s => s.kind === "tahwila" ? "↪ " : s.kind === "change" ? "⇒ " : "";
+const kpre = s => s.kind === "tahwila" ? "↪ " : "";
 /* sections show only the base maqam of the family (Zanjaran -> Hijaz, Farahfaza -> Nahawand); phrases / "now" keep the specific name */
 const secT = ti => { const T = E.TPL[ti]; if (T.kind === "base") return ti; const b = E.TPL.find(x => x.kind === "base" && x.family === T.family); return b ? b.idx : ti; };
 const aliasTxt = (ti, tb) => { const a = E.aliasOf(E.TPL[ti], tb, LANG); return a ? " (" + a + ")" : ""; };
@@ -1235,7 +1414,7 @@ let actx = null;
 const lane = () => S.lanes[S.cur];
 
 /* version history of what was built in this project */
-const VERSION = "1.17", VDATE = "2026-12-07";
+const VERSION = "1.18", VDATE = "2026-12-14";
 const VLOG = [
   ["1.0", "أول نسخة: رفع الصوت، موجة وخط زمني، تحليل المقام لكل جملة، مقام عام وتحولات، عرض تجريبي", "First version: audio upload, waveform + timeline, per-phrase maqam analysis, main maqam and modulations, demo"],
   ["1.1", "إصلاح زر التشغيل (مشغل احتياطي)", "Play-button fix (fallback player)"],
@@ -1254,7 +1433,8 @@ const VLOG = [
   ["1.14", "لما يكون للمقام نفس النغمات تحت اسم تاني (عجم على سي بيمول = كرد على ري = نهاوند على فا) بيظهر الاسم البديل تحت الاسم الأساسي في الملخص وبطاقات الأقسام وتفاصيل الجملة، لأن الاختيار بينهم بيعتمد على مكان القفلة.", "When a maqam has the same notes under another name (Ajam on Bb = Kurd on D = Nahawand on F) the alternative names now appear under the chosen one in the summary, section cards and phrase detail, since the choice between them depends on where the melody rests."],
   ["1.15", "قاعدة تسمية جديدة: لو المقام نفس نغمات مقام تاني بس بقرار مختلف بيظهر الاسم الأصلي وبعده الاسم الشائع بين قوسين (نهاوند على صول (فرح فزا)، حجاز كار على صول (شد عربان) أو لا (سوزدل) أو ري (شهناز)، هزام على سي (راحة الأرواح)). واتضاف عشاق مصري، وسلطاني يكاه بقت نهاوند + حجاز.", "New naming rule: when a maqam has the same notes as another on a different tonic, the original name is shown followed by the common name in parentheses (Nahawand on G (Farahfaza), Hijaz Kar on G (Shadd Araban) / A (Suzidil) / D (Shahnaz), Huzam on B (Rahat al-Arwah)). Ushaq Masri was added and Sultani Yakah is now Nahawand + Hijaz."],
   ["1.16", "المقام الفرعي (زي زنجران): لما جملتين أو تلاتة ورا بعض يبانوا مقامات مختلفة وهم في الأصل مقام فرعي واحد، شريط الأقسام بيكتب اسم واحد، وشريط الآن بيكتب اسم المقام الفرعي وجنس الأصل أو الفرع اللي بيتغنى دلوقتي والقسم متطابق مع الشريط", "Branch maqam (e.g. Zanjaran): when two or three consecutive phrases read as different maqamat but together form one branch maqam, the section bar shows one name and the Now strip shows the branch name, which jins (origin or branch) is being sung, and a section that matches the bar"],
-  ["1.17", "حدود يدوية للجمل: شريط موجة قبل التحليل تحط عليه علامات البداية والنهاية، وزرّين رفع (تلقائي ويدوي) ونسخ تحليل تحت بعض. نفس الجملة = نفس القراءة (الجملة الضعيفة بتتقارن بأشبه جملة مؤكدة). تسمية الفرع من قراءة وحدته، واسم القسم والشريط والعنوان والملخص بنفس القراءة المعروضة. تصدير فيديو MP4 للجزء بين أول وآخر علامة بجودة 480/720/1080 مع حفظ ولينك.", "Manual phrase boundaries: a waveform before analysis where you mark starts and ends, two upload buttons (automatic and manual) with analysis versions stacked. Same phrase = same reading (a weak phrase is compared with the most similar sure phrase first). Branch named from its own unit; section, bar, title and summary use the shown reading. MP4 video export of the part between the first and last mark at 480/720/1080 quality, plus save-and-link."],
+  ["1.17", "حدود يدوية للجمل: شريط موجة قبل التحليل تحط عليه علامات البداية والنهاية، وزرّين رفع (تلقائي ويدوي) ونسخ تحليل تحت بعض. نفس الجملة = نفس القراءة (الجملة الضعيفة بتتقارن بأشبه جملة مؤكدة). تسمية الفرع من قراءة وحدته، واسم القسم والشريط والعنوان والملخص بنفس القراءة المعروضة. تصدير فيديو MP4 للجزء بين أول وآخر علامة بجودة 480/720/1080 مع حفظ ولينك.", "Manual phrase boundaries: a waveform before analysis where you mark starts and ends, two upload buttons (automatic and manual) with analysis versions stacked. Same phrase = same reading (a weak phrase is compared with the most similar sure phrase first). Branch named from its own unit; section, bar, title and summary use the shown reading. MP4 video export of the part between the first and last mark at 480/720/1080 quality, plus save-and-link."],,
+  ["1.18", "تحسينات الموبايل (شريط تشغيل مصغّر وزرّ ⚙، زوم بإصبعين، زرّ ☰ للتنقل السريع). «الآن» تعرض قراءة الجملة نفسها مع نقطة ثقة، والفروع زي زنجران تظهر باسمها مع (فرع من …). أقسام الغناء بين الفواصل الموسيقية بتسمية من الدخول والركوز، وشريط الأقسام نفسه في الوضعين. الجملة المكررة مرتين تتقص وتتقرا مرة واحدة (تلقائي). قفلة/تسليم الجملة. إصلاح تصدير الفيديو في كروم لما التشغيل بالـ WebAudio. التحليل اليدوي بنفس نتائجه.", "Mobile improvements (compact player bar with ⚙, pinch zoom, ☰ quick jump). The Now line shows the phrase's own reading with a confidence dot; branch maqamat such as Zanjaran show their name with (branch of …). Song sections between instrumental gaps are named from entry and rukuz, the same section bar in both modes. A phrase sung twice is cut and read as one phrase (automatic). Cadence/tasleem tags. Fixed video export in Chrome when playback uses WebAudio. Manual analysis gives identical results."]
 ];
 function renderVer() { $("ver").textContent = (LANG === "ar" ? "الإصدار " : "Version ") + VERSION + " · " + VDATE; $("vlog").innerHTML = VLOG.slice().reverse().map(([v, a, e]) => `<li><b>v${v}</b> ${esc(LANG === "ar" ? a : e)}</li>`).join(""); }
 /* display theme: light / dark (remembered; dark by default) */
@@ -1520,7 +1700,7 @@ async function openSaved(id) { const ar = LANG === "ar"; try { shMsg(ar ? "بي�
     $("manual").checked = !!d.manual; if (!(await loadFile(file, "mix"))) return; if ($("voice")) $("voice").value = d.fmin; if ($("sens")) $("sens").value = d.pen; S.cuts = (d.cuts || []).slice(); showPad(); renderCuts(); shMsg(""); analyze();
   } catch (e) { shMsg((ar ? "ما اتفتحش: " : "Could not open: ") + (e && (e.code || e.message) || "")); } }
 $("vidBtn").onclick = async () => { const ar = LANG === "ar"; if (vidRun) { vidRun.cancel(); return; } if (!S.lanes.length) return;
-  let AC = null, asrc = null, adst = null; try { if (player.mode === "el" && typeof MediaRecorder !== "undefined") { const Ctor = window.AudioContext || window.webkitAudioContext; AC = mediaEl.__ac || (mediaEl.__ac = new Ctor()); await AC.resume(); asrc = mediaEl.__src || (mediaEl.__src = AC.createMediaElementSource(mediaEl)); adst = AC.createMediaStreamDestination(); asrc.disconnect(); asrc.connect(adst); } } catch (e) { AC = null; } const as = adst ? adst.stream : null; if (!as || player.mode !== "el" || typeof MediaRecorder === "undefined") { if (asrc && AC) { try { asrc.disconnect(); asrc.connect(AC.destination); } catch (e) {} } shMsg(ar ? "المتصفح ده ما بيدعمش تسجيل الفيديو مع الصوت" : "This browser cannot record video with audio"); return; }
+  let AC = null, asrc = null, adst = null; try { if (player.mode === "wa" && player.wa && player.wa.gain && typeof MediaRecorder !== "undefined") { AC = player.wa.ctx; await AC.resume(); adst = AC.createMediaStreamDestination(); player.wa.gain.connect(adst); } else if (player.mode === "el" && typeof MediaRecorder !== "undefined") { const Ctor = window.AudioContext || window.webkitAudioContext; AC = player.be.__ac || (player.be.__ac = new Ctor()); await AC.resume(); asrc = player.be.__src || (player.be.__src = AC.createMediaElementSource(player.be)); adst = AC.createMediaStreamDestination(); asrc.disconnect(); asrc.connect(adst); } } catch (e) { AC = null; } const as = adst ? adst.stream : null; const restore = () => { try { if (player.mode === "wa") { if (adst) player.wa.gain.disconnect(adst); } else if (asrc && AC) { asrc.disconnect(); asrc.connect(AC.destination); } } catch (e) {} }; if (!as || typeof MediaRecorder === "undefined") { restore(); shMsg(ar ? "المتصفح ده ما بيدعمش تسجيل الفيديو مع الصوت" : "This browser cannot record video with audio"); return; }
   const R = S.lanes[0].res, dur = R.dur, Hq = +$("vidQ").value || 720, k = Hq / 720, cv = document.createElement("canvas"); cv.width = Math.round(1280 * k); cv.height = Hq; const g = cv.getContext("2d"), vs = cv.captureStream(30), stream = new MediaStream([...vs.getVideoTracks(), ...as.getAudioTracks()]);
   const mime = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1,opus", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"].find(m => MediaRecorder.isTypeSupported(m)); const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: Hq >= 1080 ? 6000000 : Hq >= 720 ? 3000000 : 1500000 }), chunks = [];
   const tl = titleOf(R), cuts = S.cuts || [], BG = "#0f1419", dir = ar ? "rtl" : "ltr";
@@ -1528,7 +1708,7 @@ $("vidBtn").onclick = async () => { const ar = LANG === "ar"; if (vidRun) { vidR
   const cs = (S.cuts || []).filter(c => c > 0 && c < dur).sort((a, b) => a - b), RA = cs.length >= 2 ? cs[0] : (S.vidFrom || 0), RB = cs.length >= 2 ? cs[cs.length - 1] : dur, SP = Math.max(1, RB - RA), PX = s => x0 + (s - RA) / SP * W;
   const DS = dsecsOf(R), songName = cleanName(S.mixName), nameOf = (l, unc) => full(l.ti, l.tb, l.tb) + (unc ? (ar ? "؟" : "?") : "");
   const GOLD = "#e0b45c", rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
-  const draw = () => { const t = mediaEl.currentTime; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; g.scale(k, k); g.direction = dir; g.textAlign = "center"; g.textBaseline = "alphabetic";
+  const draw = () => { const t = player.be.currentTime; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowBlur = 0; g.scale(k, k); g.direction = dir; g.textAlign = "center"; g.textBaseline = "alphabetic";
     const bgG = g.createLinearGradient(0, 0, 0, 720); bgG.addColorStop(0, "#131a2b"); bgG.addColorStop(1, "#090d16"); g.fillStyle = bgG; g.fillRect(0, 0, 1280, 720);
     const rg = g.createRadialGradient(640, 330, 80, 640, 330, 700); rg.addColorStop(0, "rgba(80,110,170,.14)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.fillRect(0, 0, 1280, 720);
     const tc = tl ? barColor(tl.ti) : "#9aa6b8", ag = g.createLinearGradient(0, 0, 1280, 0); ag.addColorStop(0, "rgba(0,0,0,0)"); ag.addColorStop(.5, tc); ag.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = ag; g.fillRect(0, 0, 1280, 5);
@@ -1554,12 +1734,12 @@ $("vidBtn").onclick = async () => { const ar = LANG === "ar"; if (vidRun) { vidR
     g.globalAlpha = .62; const wy = 670, wt = "Maqam Studio  ·  " + (ar ? "مقام ستوديو" : "maqam recognition"); g.font = "600 24px sans-serif"; g.textAlign = "left"; g.direction = "ltr"; const ww = g.measureText(wt).width, wx = 640 - (ww + 50) / 2;
     g.strokeStyle = GOLD; g.lineWidth = 2.5; g.beginPath(); g.arc(wx + 18, wy - 8, 17, 0, 6.2832); g.stroke(); g.lineCap = "round"; [[-8, 5], [-3, 10], [2, 6], [7, 11]].forEach((q, n) => { g.beginPath(); g.moveTo(wx + 18 + q[0], wy - 8 + q[1] * .5); g.lineTo(wx + 18 + q[0], wy - 8 - q[1] * .5); g.stroke(); });
     g.fillStyle = "#dfe6f2"; g.fillText(wt, wx + 46, wy); g.globalAlpha = 1; g.direction = dir; };
-  const t0 = performance.now(); let stopped = false, timer = null; const finish = () => { if (stopped) return; stopped = true; clearInterval(timer); mediaEl.pause(); try { asrc.disconnect(); asrc.connect(AC.destination); } catch (e) {} try { rec.stop(); } catch (e) {} };
+  const t0 = performance.now(); let stopped = false, timer = null; const finish = () => { if (stopped) return; stopped = true; clearInterval(timer); player.be.pause(); restore(); try { rec.stop(); } catch (e) {} };
   vidRun = { cancel: () => { vidRun.cancelled = true; finish(); } }; renderShare(); rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   rec.onstop = () => { const was = vidRun; vidRun = null; if (was && was.cancelled) { shMsg(ar ? "اتلغى التسجيل" : "Recording cancelled"); renderShare(); return; } const isMp4 = /mp4/.test(mime), blob = new Blob(chunks, { type: isMp4 ? "video/mp4" : "video/webm" }), fn = (cleanName(S.mixName) || "maqam") + (isMp4 ? ".mp4" : ".webm"), done = () => { shMsg((ar ? "الفيديو جاهز: " : "Video ready: ") + (isMp4 ? "MP4" : "WebM") + " · " + (blob.size / 1048576).toFixed(1) + " MB" + (isMp4 ? "" : (ar ? " (المتصفح ده مش بيدعم MP4، جرّب Chrome أو Safari)" : " (this browser cannot record MP4; try Chrome or Safari)"))); renderShare(); };
     (async () => { let dl = null; try { dl = window.claude && window.claude.use ? await claude.use("downloads") : null; } catch (e) {} if (dl) { try { await dl.save({ filename: fn, data: blob }); } catch (e) { shMsg((ar ? "الفيديو ما اتحفظش: " : "Video not saved: ") + (e && e.code || "")); renderShare(); return; } } else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); } done(); })(); };
-  const from = Math.max(0, Math.min(RA, dur - 1)), to = Math.min(dur, RB); mediaEl.currentTime = from; mediaEl.playbackRate = 1; rec.start(1000); try { await mediaEl.play(); } catch (e) { vidRun.cancel(); return; }
-  timer = setInterval(() => { draw(); const t = mediaEl.currentTime; shMsg((ar ? "بيسجّل الفيديو (بسرعة التشغيل العادية، سيب الصفحة مفتوحة): " : "Recording in real time, keep this page open: ") + Math.round((t - from) / Math.max(1, to - from) * 100) + "%"); if (mediaEl.ended || t >= to - 0.05) finish(); }, 33); };
+  const from = Math.max(0, Math.min(RA, dur - 1)), to = Math.min(dur, RB); player.be.currentTime = from; player.be.playbackRate = 1; rec.start(1000); try { await player.be.play(); } catch (e) { vidRun.cancel(); return; }
+  timer = setInterval(() => { draw(); const t = player.be.currentTime; shMsg((ar ? "بيسجّل الفيديو (بسرعة التشغيل العادية، سيب الصفحة مفتوحة): " : "Recording in real time, keep this page open: ") + Math.round((t - from) / Math.max(1, to - from) * 100) + "%"); if (player.be.ended || t >= to - 0.05) finish(); }, 33); };
 /* ===================== analysis ===================== */
 async function getTrack(kind, fmin) {
   const key = kind + fmin + (S.mic ? "m" : ""); if (S.cache[key]) return S.cache[key];
@@ -1610,7 +1790,7 @@ function renderTabs() {
   S.lanes.forEach((l, i) => { const b = document.createElement("button"); b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", i === S.cur); b.textContent = l.label; b.onclick = () => { S.cur = i; S.sel = -1; S.act = -1; if (l.audio !== S.audioKey && (l.audio === "voc" ? S.vocUrl : S.mixUrl)) setAudio(l.audio, true); renderAll(); }; tb.appendChild(b); });
 }
 /* the title names the maqam the way the phrases (and the strip) are named: among the phrases that share the main reading's notes, the name sung for most of the time */
-const titleOf = R => { const m = R.main; if (!m) return m; const sg = E.sigOf(m.ti, m.tb), v = {}; let all = 0;
+const titleOf = R => { const m = R.main; if (!m) return m; { const ss = songSecs(R); if (ss.song) return Object.assign({}, m, { ti: ss.song.ti, tb: ss.song.tb }); } const sg = E.sigOf(m.ti, m.tb), v = {}; let all = 0;
   R.phrases.forEach(p => { const d = (p.end - p.start) || 1; all += d; const l = p.local && !p.local.uncertain ? p.local : p.ctx; if (!l || l.ti == null || E.sigOf(l.ti, l.tb) !== sg) return; const k = l.ti + "@" + l.tb; v[k] = v[k] || { ti: l.ti, tb: l.tb, d: 0 }; v[k].d += d; });
   const top = Object.values(v).sort((x, y) => y.d - x.d)[0]; return top && top.d >= 0.3 * all && (top.ti !== m.ti || top.tb !== m.tb) ? Object.assign({}, m, { ti: top.ti, tb: top.tb }) : m; };
 /* the opening / closing of the piece is named the way the phrases of that section are named (the strip), not by the closing-tonic name of the whole section */
@@ -1625,7 +1805,7 @@ function renderSummary() {
   const tuneDev = E.pcInfo(R.gOff * E.BIN).dev;
   box.innerHTML = `<div class="sum"><div><div class="sub">${LANG === "ar" ? "مقام الأغنية: بدايتها ونهايتها" : "The piece: how it opens and closes"}</div>${(() => { const J = R.journey, o = Object.assign({}, J.opening, shownAs(R, R.sections[0], J.opening)), c = Object.assign({}, J.closing, shownAs(R, R.sections[R.sections.length - 1], J.closing)), To = E.TPL[o.ti], same = o.ti === c.ti && o.tb === c.tb; const on = x => L("on") + " " + esc(tname(x.tb)) + esc(aliasTxt(x.ti, x.tb)); return same ? `<div class="big" style="color:${To.color}">${esc(mname(o.ti, o.tb))}</div><div class="sub">${on(o)}${o.tb !== c.tb ? " ← " + on(c) : ""}</div>` : `<div class="big" style="color:${To.color}">${esc(mname(o.ti, o.tb))} <span style="color:var(--mut)">←</span> <span style="color:${E.TPL[c.ti].color}">${esc(mname(c.ti, c.tb))}</span></div><div class="sub">${on(o)} ← ${on(c)}</div>`; })()}
     <div class="row" style="margin-top:8px"><span class="sub">${L("conf")}</span><div class="meter" style="width:160px"><i style="width:${pct(mc)}"></i></div><b>${ltr(pct(mc))}</b></div>
-    ${R.sections.length > 1 ? `<div class="sub" style="margin-top:6px">${R.sections.length} ${LANG === "ar" ? "أقسام" : "sections"} · ${R.transitions.length} ${LANG === "ar" ? "تنقلات" : "transitions"}</div>` : ""}</div>
+    ${songSecs(R).length > 1 ? `<div class="sub" style="margin-top:6px">${songSecs(R).length} ${LANG === "ar" ? "أقسام غنائية (بين الموسيقى)" : "sung sections (between the music)"}</div>` : ""}</div>
     <div><div class="sub">${L("ranking")}</div><div class="chips">${rk}</div><div class="sub" style="margin-top:6px">${L("rankNote")}</div>
     ${R.rank[0].p < 0.45 ? `<div class="warn">${L("weakRank")}</div>` : ""}</div></div>
     <div class="sub" style="margin-top:10px">${L("voiced")} ${fmt(R.voiced).slice(0, 5)} ${L("of")} ${fmt(R.dur).slice(0, 5)} · ${L("tracker")}: ${L("trk_" + R.tr.kind)} · ${L("tuning")}: ${ltr((tuneDev > 0 ? "+" : "") + tuneDev)} ${L("cents")}</div>
@@ -1651,8 +1831,8 @@ function buildTimeline() {
     secs.forEach(s => { const m = SY.byId(s.id), b = document.createElement("div"); b.className = "seg truth"; b.style.left = s.start * g.pps + "px"; b.style.width = (s.end - s.start) * g.pps + "px"; b.style.top = "3px"; b.style.position = "absolute"; const tpl = E.TPL.find(t => t.degrees.join() === m.degrees.join()); b.textContent = (LANG === "en" ? m.en : m.ar) + " · " + (LANG === "en" ? D.scale[s.tonicQ % 24].en : D.scale[s.tonicQ % 24].west); ys.truth.appendChild(b); }); }
   // sections lane
   dsecsOf(R).forEach((s, i) => { const T0 = E.TPL[s.ti], b = document.createElement("button"); b.type = "button"; b.className = "seg " + kcls(s) + " " + (s.uncertain ? "unc" : ""); b.style.setProperty("--c", barColor(s.ti));
-    b.style.left = s.start * g.pps + "px"; b.style.width = Math.max(2, (s.end - s.start) * g.pps - 1) + "px"; b.title = `${mname(secT(s.ti), s.tb)} ${L("on")} ${tname(s.tb)} · ${L("r_" + kcls(s))} · ${jtxt(s.ti, s.tb)} · ${pct(s.conf)}`;
-    b.textContent = kpre(s) + mname(secT(s.ti), s.tb); b.onclick = () => { selectPhrase(s.first, true); }; ys.sec.appendChild(b); });
+    b.style.left = s.start * g.pps + "px"; b.style.width = Math.max(2, (s.end - s.start) * g.pps - 1) + "px"; const fr = s.from ? (LANG === "ar" ? "دخل من " : "entered from ") + mname(secT(s.from.ti), s.from.tb) + " " + L("on") + " " + tname(s.from.tb) : ""; b.title = `${mname(secT(s.ti), s.tb)} ${L("on")} ${tname(s.tb)} · ${fmt(s.start)}–${fmt(s.end)} · ${jtxt(s.ti, s.tb)}${fr ? " · " + fr : ""}`;
+    b.textContent = kpre(s) + mname(secT(s.ti), s.tb) + (fr && (s.end - s.start) * g.pps > 190 ? " · " + fr : ""); b.onclick = () => { selectPhrase(s.first, true); }; ys.sec.appendChild(b); });
   // phrase bar: silences (dark gaps) + phrases with a white edge at their start and end
   { let prev = 0; const addGap = (a0, b0) => { if (b0 - a0 < 0.05) return; const d = document.createElement("button"); d.type = "button"; d.className = "gap"; d.style.left = a0 * g.pps + "px"; d.style.width = (b0 - a0) * g.pps + "px";
       d.title = (LANG === "ar" ? "سكتة " : "Rest ") + (b0 - a0).toFixed(1) + (LANG === "ar" ? " ث" : " s"); d.onclick = () => seek(a0, true); ys.phr.appendChild(d); };
@@ -1672,7 +1852,7 @@ function buildTimeline() {
     R._units.push({ i, k, start: q.start, end: q.end, last: k === arr.length - 1, ti: e ? e.ti : null, tb: e ? e.tb : null, text: e ? full(e.ti, e.tb, e.tb) + (unc ? Q : "") : L("unc") });
     nameItems.push({ u: uj, x: q.start * g.pps, text: e ? full(e.ti, e.tb, e.tb) + (unc ? Q : "") : L("unc"), ti: e ? e.ti : null, unc, i, t: q.start, tip: b.title }); }); });
   // general maqam title under the piece
-  { const m = titleOf(R), ms = R.sections.filter(s => s.role === "main"), mt = ms.reduce((a, s) => a + (s.end - s.start), 0), top = ms.length && mt > 0 ? { p: ms.reduce((a, s) => a + s.conf * (s.end - s.start), 0) / mt } : null; $("maintitle").innerHTML = m ? `${L("mainTitle")}: <b style="color:${barColor(m.ti)}">${esc(mname(m.ti, m.tb))} ${L("on")} ${esc(tname(m.tb))}</b>${top ? `<span class="sub">${L("conf")} ${ltr(pct(top.p))}</span>` : ""}` : ""; }
+  { const m = titleOf(R), ms = R.sections.filter(s => s.role === "main"), mt = ms.reduce((a, s) => a + (s.end - s.start), 0), top = ms.length && mt > 0 ? { p: ms.reduce((a, s) => a + s.conf * (s.end - s.start), 0) / mt } : null; $("maintitle").innerHTML = m ? `${L("mainTitle")}: <b style="color:${barColor(m.ti)}">${esc(mname(m.ti, m.tb))} ${L("on")} ${esc(tname(m.tb))}</b>${top ? `<span class="sub">${L("conf")} ${ltr(pct(top.p))}</span>` : ""}<span class="sub" style="margin-inline-start:10px" title="${LANG === "ar" ? "أقل سكتة بين جملتين تعتبر موسيقى تفصل قسمين" : "the shortest rest between two phrases that counts as music separating two sections"}">${LANG === "ar" ? "سكتة الفصل بين الأقسام" : "section gap"} <input type="number" min="1" max="60" step="1" value="${SEC_GAP}" style="width:46px" onchange="setSecGap(this.value)"> ${LANG === "ar" ? "ث" : "s"}</span>` : ""; }
   // transitions + playhead
   R.transitions.forEach(t => { const d = document.createElement("div"); d.className = "trn"; d.style.left = t.t * g.pps + "px"; inner.appendChild(d); });
   const pl = document.createElement("div"); pl.className = "played"; pl.id = "played"; inner.appendChild(pl); const hd = document.createElement("div"); hd.className = "head"; hd.id = "head"; inner.appendChild(hd);
@@ -1778,9 +1958,13 @@ function updateNow(force) {
     if (k >= 0) { const p = R.phrases[k], ut = unitsOf(R)[ku] ? unitsOf(R)[ku].text : phraseLabel(p), bg = p.branch;
       /* ONE name: a unit that belongs to a branch maqam is shown under the branch's name (same name and family as the section bar); the jins is in the tooltip */
       /* "القسم" is exactly the block of the section bar that contains this unit (same name, same family), never the family of the unit's own reading; the % never exceeds the section's own confidence */
-      const Qm = LANG === "ar" ? "؟" : "?", shown = bg ? full(bg.ti, bg.tb, bg.tb) + (ut.endsWith(Qm) ? Qm : "") : ut, ds = dsecsOf(R).find(s => k >= s.first && k <= s.last), sc = ds ? { ti: ds.ti, tb: ds.tb } : sec, tip = bg ? jtxt(bg.ti, bg.tb) : "",
-        cfv = p.local && !p.local.uncertain ? Math.min(p.local.conf, ds && ds.conf != null ? ds.conf : 1) : null;
-      $("now").innerHTML = `${L("now")}: <b title="${esc(tip)}">${esc(shown)}</b>${cfv != null ? " · " + ltr(pct(cfv)) : ""}${sc ? ` <span class="sub">· ${L("cSec")}: ${esc(mname(secT(sc.ti), sc.tb))}</span>` : ""}`; }
+      /* 1.17x: the name is the phrase's OWN reading from its notes (not the section's); where the phrase lands (cadence on the same notes under another name) and a change of notes at the end (tasleem) are written beside it */
+      /* 1.17x: the Now line is ONLY the phrase's own reading, e.g. "بيات على ري"; for a branch maqam (e.g. Zanjaran) its family is added in brackets */
+      const Qm = LANG === "ar" ? "؟" : "?", lc = p.local, T0 = lc ? E.TPL[lc.ti] : null, own = lc ? mname(lc.ti, lc.tb) + " " + L("on") + " " + tname(lc.tb) + (lc.uncertain ? Qm : "") : ut,
+        par = T0 && T0.kind !== "base" ? mname(secT(lc.ti), lc.tb) : "", tip = bg ? jtxt(bg.ti, bg.tb) : "";
+      const cf = lc && lc.conf != null ? lc.conf : null, shortP = (p.end - p.start) < 2, lvl = cf == null ? 2 : (lc.uncertain || shortP || cf < 0.45) ? 2 : cf < 0.75 ? 1 : 0, dotC = ["#3fb950", "#e3b341", "#f85149"][lvl],
+        dtip = cf == null ? "" : (LANG === "ar" ? "الثقة في القراءة: " : "confidence: ") + Math.round(cf * 100) + "%" + (shortP ? (LANG === "ar" ? " (جملة قصيرة)" : " (short phrase)") : "");
+      $("now").innerHTML = `${L("now")}: <b title="${esc(tip)}">${esc(own)}</b>${par ? ` <span class="sub">(${LANG === "ar" ? "فرع من " : "branch of "}${esc(par)})</span>` : ""} <span title="${esc(dtip)}" style="color:${dotC};cursor:help">●</span>`; }
     else $("now").innerHTML = sec ? `<span class="sub">${L("cSec")}: ${esc(mname(secT(sec.ti), sec.tb))}</span>` : "";
   }
 }
@@ -1855,6 +2039,21 @@ $("spd").onchange = () => player.playbackRate = +$("spd").value; $("vol").oninpu
 function zoom(f) { const sc = $("scroller"), ctr = (sc.scrollLeft + sc.clientWidth / 2) / S.pps; S.pps = f === 0 ? 0 : S.pps * f; buildTimeline(); sc.scrollLeft = Math.max(0, ctr * S.pps - sc.clientWidth / 2); updateNow(true); }
 $("zin").onclick = () => zoom(1.5); $("zout").onclick = () => zoom(1 / 1.5); $("zfit").onclick = () => { zoom(0); $("scroller").scrollLeft = 0; };
 addEventListener("resize", () => { if (S.lanes.length && S.pps) { const g = geom(); } });
+/* ---- 1.17x: phone helpers: ⚙ for the rarely used player controls, pinch-zoom on the timeline, quick jump between page parts ---- */
+(function () {
+  const tp = $("tp"), more = $("tpmore"); more.onclick = () => { const o = tp.classList.toggle("open"); more.setAttribute("aria-expanded", o); };
+  const sc = $("scroller"); let pz = null, raf = 0;
+  const dist = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+  document.addEventListener("touchstart", e => { if (e.touches.length === 2 && S.lanes.length && sc.contains(e.target)) { const g = geom(), r = sc.getBoundingClientRect(), cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left; pz = { d0: dist(e.touches), p0: g.pps, fit: g.fit, maxP: g.maxP, t: (sc.scrollLeft + cx) / g.pps, cx, r: 1 }; } }, { passive: true, capture: true });
+  document.addEventListener("touchmove", e => { if (!pz || e.touches.length !== 2) return; e.preventDefault(); pz.r = dist(e.touches) / pz.d0;
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!pz) return; const np = Math.min(pz.maxP, Math.max(pz.fit, pz.p0 * pz.r)); if (Math.abs(np - S.pps) / S.pps < 0.04) return; S.pps = np; buildTimeline(); sc.scrollLeft = Math.max(0, pz.t * S.pps - pz.cx); updateNow(true); }); }, { passive: false, capture: true });
+  const end = e => { if (e.touches.length < 2) pz = null; }; document.addEventListener("touchend", end, { passive: true, capture: true }); document.addEventListener("touchcancel", end, { passive: true, capture: true });
+  const nav = $("mnav"), fab = $("mfab"), menu = $("mmenu"), go = id => { const el = $(id); if (el && !el.hidden) { el.scrollIntoView({ behavior: "smooth", block: "start" }); } nav.classList.remove("open"); fab.setAttribute("aria-expanded", false); };
+  function fillNav() { const ar = LANG === "ar", items = [["tp", ar ? "⏯ المشغّل والخط الزمني" : "⏯ Player and timeline"], ["summary", ar ? "📋 الملخص" : "📋 Summary"], ["sx_phrase", ar ? "🎼 الجملة المختارة" : "🎼 Selected phrase"], ["sx_secs", ar ? "📊 الأقسام" : "📊 Sections"], ["sx_tbl", ar ? "📑 جدول الجمل" : "📑 Phrase table"], ["share", ar ? "🎬 مشاركة وتصدير" : "🎬 Share and export"], ["drop", ar ? "⬆ رفع ملف جديد" : "⬆ Upload a new file"]];
+    menu.innerHTML = ""; items.forEach(([id, t]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.onclick = () => go(id); menu.appendChild(b); }); }
+  fab.onclick = () => { fillNav(); const o = nav.classList.toggle("open"); fab.setAttribute("aria-expanded", o); };
+})();
+
 addEventListener("keydown", e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && e.target.type !== "range") return; if (!S.lanes.length) return;
   if (e.code === "Space") { e.preventDefault(); $("play").click(); } else if (e.code === "ArrowRight" && !e.shiftKey) { e.preventDefault(); $("next").click(); } else if (e.code === "ArrowLeft" && !e.shiftKey) { e.preventDefault(); $("prev").click(); } });
 
